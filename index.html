@@ -1170,7 +1170,7 @@ Rich aroma, deep color and a refreshing traditional taste.
 
 <div class="price">
 
-৳ 230
+Loading price...
 
 </div>
 
@@ -1620,9 +1620,9 @@ required>
 Select a tea
 </option>
 
-<!-- PRICE FIXED: 230 -->
-<option value="Premium Black Tea" data-price="230">
-Premium Black Tea — 500 gm — ৳230
+<!-- Live price from the public product API -->
+<option value="Premium Black Tea" data-price="">
+Premium Black Tea — 500 gm — Loading price...
 </option>
 
 <option value="Premium Green Tea" data-price="200" disabled>
@@ -1847,7 +1847,7 @@ let lastOrder = null;
 const PRODUCTS = {
 
 "Premium Black Tea": {
-price:230,
+price:null,
 available:true
 },
 
@@ -1867,6 +1867,88 @@ available:false
 }
 
 };
+
+// MongoDB is the source of truth for selling prices. Existing stock rules stay unchanged.
+const PRODUCT_CARD_IDS = {
+  "Premium Black Tea": "premium-black-tea",
+  "Premium Green Tea": "premium-green-tea",
+  "Orthodox Tea": "orthodox-tea",
+  "Herbal Tea": "herbal-tea"
+};
+let priceRefresh = null;
+
+function renderLivePrice(name, price, productId = null) {
+  const product = PRODUCTS[name];
+  product.price = price;
+  product.id = productId;
+  const valid = Number.isFinite(price) && price > 0;
+  const display = valid ? "৳" + price.toLocaleString("en-BD") : "Price unavailable";
+  const card = document.getElementById(PRODUCT_CARD_IDS[name]);
+  const priceElement = card?.querySelector(".price");
+  if (priceElement) priceElement.textContent = valid ? "৳ " + price.toLocaleString("en-BD") : display;
+  const option = Array.from(document.getElementById("orderProduct").options)
+    .find(item => item.value === name);
+  if (option) {
+    option.setAttribute("data-price", valid ? String(price) : "");
+    option.textContent = name + " — 500 gm — " + display + (product.available ? "" : " — Out of Stock");
+  }
+  const schema = document.querySelector('script[type="application/ld+json"]');
+  if (schema) {
+    try {
+      const data = JSON.parse(schema.textContent);
+      const entry = data["@graph"].find(item => item["@id"] === "https://panchagarhtea.com/#" + PRODUCT_CARD_IDS[name]);
+      if (entry?.offers) {
+        if (valid) entry.offers.price = String(price);
+        else delete entry.offers.price;
+        schema.textContent = JSON.stringify(data);
+      }
+    } catch (err) { console.warn("Product structured data update failed", err); }
+  }
+}
+
+function refreshProductPrices() {
+  if (priceRefresh) return priceRefresh;
+  priceRefresh = (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(API_URL + "/api/public/products", {
+        method: "GET",
+        cache: "no-store",
+        credentials: "omit",
+        signal: controller.signal
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success || !Array.isArray(data.products)) {
+        throw new Error("Unable to load current prices.");
+      }
+      for (const name of Object.keys(PRODUCTS)) {
+        const matches = data.products.filter(item => item && item.name === name);
+        const item = matches.length === 1 ? matches[0] : null;
+        const price = item && (typeof item.price === "number" || (typeof item.price === "string" && item.price.trim())) ? Number(item.price) : NaN;
+        const id = item && typeof item._id === "string" && /^[a-f0-9]{24}$/i.test(item._id) ? item._id : null;
+        if (Number.isFinite(price) && price > 0 && id) {
+          renderLivePrice(name, price, id);
+        } else if (PRODUCTS[name].available) {
+          // Never accept an order using an unverified or ambiguous price.
+          renderLivePrice(name, null);
+        }
+      }
+      updateOrderTotal();
+      return true;
+    } catch (err) {
+      console.warn("Live product price refresh failed:", err);
+      for (const name of Object.keys(PRODUCTS)) {
+        if (PRODUCTS[name].available) renderLivePrice(name, null);
+      }
+      updateOrderTotal();
+      return false;
+    } finally {
+      clearTimeout(timeout);
+    }
+  })().finally(() => { priceRefresh = null; });
+  return priceRefresh;
+}
 
 function showOutOfStock(e, productName = "") {
 
@@ -1980,6 +2062,7 @@ return;
 }
 
 updateOrderTotal();
+refreshProductPrices();
 
 modal.classList.add("show");
 
@@ -2078,7 +2161,13 @@ totalElement.textContent = "৳0";
 return;
 }
 
-const price = Number(selectedOption.getAttribute("data-price")) || 0;
+const price = PRODUCTS[productName].price;
+if (!Number.isFinite(price) || price <= 0) {
+  subtotalElement.textContent = "Price unavailable";
+  deliveryElement.textContent = citySelect.value ? "৳" + getDeliveryCharge(citySelect.value).toLocaleString("en-BD") : "Select city";
+  totalElement.textContent = "—";
+  return;
+}
 const quantity = Number(quantityInput.value) || 1;
 const subtotal = price * quantity;
 const deliveryCharge = getDeliveryCharge(citySelect.value);
@@ -2162,6 +2251,8 @@ const submitButton =
 document.getElementById(
 "submitOrderButton"
 );
+
+if (submitButton.disabled) return;
 
 const success =
 document.getElementById(
@@ -2338,41 +2429,43 @@ return;
 
 }
 
-const orderData = {
-
-name:name,
-
-phone:phone,
-
-address:address,
-
-city:city,
-
-deliveryCharge:getDeliveryCharge(city),
-
-total:(Number(PRODUCTS[productName].price) * quantity) + getDeliveryCharge(city),
-
-payment:payment,
-
-productName:productName,
-
-quantity:quantity,
-
-turnstileToken:turnstileToken
-
-};
-
-console.log(
-"Sending order:",
-orderData
-);
-
+const displayedPrice = PRODUCTS[productName].price;
 submitButton.disabled = true;
-
-submitButton.textContent =
-"Submitting...";
+submitButton.textContent = "Checking price...";
 
 try{
+
+const refreshed = await refreshProductPrices();
+const current = PRODUCTS[productName];
+if (!refreshed || !Number.isFinite(current.price) || current.price <= 0 || !current.id) {
+  showOrderError("Unable to verify the current price. Please try again.");
+  return;
+}
+if (displayedPrice !== current.price) {
+  showOrderError("The latest product price is now ৳" + current.price.toLocaleString("en-BD") + ". Please review the updated total and submit again.");
+  return;
+}
+if (document.getElementById("orderProduct").value !== productName ||
+    Number(document.getElementById("orderQuantity").value) !== quantity ||
+    document.getElementById("orderCity").value !== city ||
+    document.getElementById("orderName").value.trim() !== name ||
+    document.getElementById("orderPhone").value.trim() !== phone ||
+    document.getElementById("orderAddress").value.trim() !== address ||
+    document.getElementById("orderPayment").value !== payment) {
+  showOrderError("Your order details changed. Please review and submit again.");
+  return;
+}
+const orderData = {
+  name, phone, address, city,
+  deliveryCharge: getDeliveryCharge(city),
+  total: current.price * quantity + getDeliveryCharge(city),
+  payment,
+  productId: current.id,
+  productName,
+  quantity,
+  turnstileToken
+};
+submitButton.textContent = "Submitting...";
 
 const response =
 await fetch(
@@ -2418,7 +2511,7 @@ result.order
 
 // Keep confirmed API pricing; use submitted pricing only if fields are missing.
 const confirmedOrder = result.order;
-const invoicePrice = Number(confirmedOrder.product?.price ?? PRODUCTS[productName].price);
+const invoicePrice = Number(confirmedOrder.product?.price ?? ((orderData.total - orderData.deliveryCharge) / quantity));
 const invoiceQuantity = Number(confirmedOrder.quantity ?? quantity);
 
 lastOrder = {
@@ -3432,6 +3525,14 @@ button.innerHTML =
 }
 
 updateOrderTotal();
+refreshProductPrices();
+// Refresh an already-open website without requiring a page reload.
+setInterval(() => {
+  if (!document.hidden) refreshProductPrices();
+}, 60000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshProductPrices();
+});
 
 </script>
 
