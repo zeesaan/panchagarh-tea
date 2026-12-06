@@ -1877,15 +1877,34 @@ const PRODUCT_CARD_IDS = {
 };
 let priceRefresh = null;
 
-function renderLivePrice(name, price, productId = null) {
+function renderLivePrice(name, price, productId = null, pricing = {}) {
   const product = PRODUCTS[name];
   product.price = price;
   product.id = productId;
+  product.regularPrice = pricing.regularPrice ?? price;
+  product.offerActive = pricing.offerActive === true;
   const valid = Number.isFinite(price) && price > 0;
   const display = valid ? "৳" + price.toLocaleString("en-BD") : "Price unavailable";
   const card = document.getElementById(PRODUCT_CARD_IDS[name]);
   const priceElement = card?.querySelector(".price");
-  if (priceElement) priceElement.textContent = valid ? "৳ " + price.toLocaleString("en-BD") : display;
+  if (priceElement) {
+    priceElement.textContent = "";
+    if (valid && product.offerActive && Number.isFinite(product.regularPrice) && product.regularPrice > price) {
+      const old = document.createElement("del");
+      old.style.cssText = "color:var(--muted);font-size:14px;font-weight:500;margin-right:8px";
+      old.textContent = "৳ " + product.regularPrice.toLocaleString("en-BD");
+      priceElement.appendChild(old);
+      priceElement.appendChild(document.createTextNode("৳ " + price.toLocaleString("en-BD")));
+      const badge = document.createElement("span");
+      badge.style.cssText = "display:inline-block;margin-left:6px;font-size:11px;color:var(--deep);background:var(--gold);padding:3px 5px;border-radius:3px";
+      badge.textContent = Math.round((product.regularPrice-price)/product.regularPrice*100) + "% OFF";
+      priceElement.appendChild(badge);
+      const savings = document.createElement("span");
+      savings.style.cssText = "display:block;font-size:11px;font-weight:600;margin-top:4px;color:var(--green)";
+      savings.textContent = "You save ৳" + (Math.round((product.regularPrice-price)*100)/100).toLocaleString("en-BD");
+      priceElement.appendChild(savings);
+    } else priceElement.textContent = valid ? "৳ " + price.toLocaleString("en-BD") : display;
+  }
   const option = Array.from(document.getElementById("orderProduct").options)
     .find(item => item.value === name);
   if (option) {
@@ -1925,10 +1944,10 @@ function refreshProductPrices() {
       for (const name of Object.keys(PRODUCTS)) {
         const matches = data.products.filter(item => item && item.name === name);
         const item = matches.length === 1 ? matches[0] : null;
-        const price = item && (typeof item.price === "number" || (typeof item.price === "string" && item.price.trim())) ? Number(item.price) : NaN;
+        const price = item && typeof item.effectivePrice === "number" ? item.effectivePrice : NaN;
         const id = item && typeof item._id === "string" && /^[a-f0-9]{24}$/i.test(item._id) ? item._id : null;
         if (Number.isFinite(price) && price > 0 && id) {
-          renderLivePrice(name, price, id);
+          renderLivePrice(name, price, id, item);
         } else if (PRODUCTS[name].available) {
           // Never accept an order using an unverified or ambiguous price.
           renderLivePrice(name, null);
@@ -2169,9 +2188,9 @@ if (!Number.isFinite(price) || price <= 0) {
   return;
 }
 const quantity = Number(quantityInput.value) || 1;
-const subtotal = price * quantity;
+const subtotal = Math.round(price * quantity * 100) / 100;
 const deliveryCharge = getDeliveryCharge(citySelect.value);
-const total = subtotal + deliveryCharge;
+const total = Math.round((subtotal + deliveryCharge) * 100) / 100;
 
 subtotalElement.textContent = "৳" + subtotal.toLocaleString("en-BD");
 deliveryElement.textContent = citySelect.value ? "৳" + deliveryCharge.toLocaleString("en-BD") : "Select city";
@@ -2458,8 +2477,9 @@ if (document.getElementById("orderProduct").value !== productName ||
 const orderData = {
   name, phone, address, city,
   deliveryCharge: getDeliveryCharge(city),
-  total: current.price * quantity + getDeliveryCharge(city),
+  total: Math.round((current.price * quantity + getDeliveryCharge(city)) * 100) / 100,
   payment,
+  expectedUnitPrice: current.price,
   productId: current.id,
   productName,
   quantity,
@@ -3185,8 +3205,9 @@ lastOrder.deliveryCharge ??
 getDeliveryCharge(lastOrder.customer?.city || "")
 );
 
-const invoiceGrandTotal =
-subtotal + invoiceDeliveryCharge;
+const invoiceGrandTotal = Number(lastOrder.total ?? (subtotal + invoiceDeliveryCharge));
+const invoiceRegularPrice = Number(lastOrder.product?.regularPrice ?? price);
+const invoiceDiscount = Number(lastOrder.discountTotal ?? 0);
 
 doc.setFillColor(
 250,
@@ -3387,6 +3408,15 @@ invoiceGrandTotal.toLocaleString(
 132,
 208
 );
+
+/* OFFER DETAILS — shown only for a discounted purchase, from the saved order. */
+if (lastOrder.product?.offerActive === true && invoiceDiscount > 0) {
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.setTextColor(green[0], green[1], green[2]);
+  doc.text("Regular unit price: BDT " + invoiceRegularPrice.toLocaleString("en-BD"), 25, 215);
+  doc.text("Total discount: BDT " + invoiceDiscount.toLocaleString("en-BD"), 25, 221);
+}
 
 /* THANK YOU */
 
