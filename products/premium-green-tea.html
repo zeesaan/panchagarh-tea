@@ -850,6 +850,67 @@ height:54px
 
 }
 
+
+/* Product page redesign — isolated from checkout and invoice UI */
+.product-shell{max-width:1280px;width:100%;margin:0 auto;padding:30px 36px 76px}
+.product-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:12px;color:var(--muted);margin:0 0 24px;line-height:1.6}
+.product-breadcrumb a:hover{text-decoration:underline;color:var(--green)}
+.product-breadcrumb [aria-current]{color:var(--green);font-weight:600}
+.product-main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:48px;align-items:start;background:#fffdf8;border:1px solid #e7e0ce;border-radius:18px;padding:28px;box-shadow:0 14px 40px rgba(18,61,32,.05)}
+.product-visual{min-width:0;margin:0;align-self:stretch;display:flex;flex-direction:column}
+.product-visual img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover;object-position:center 65%;border-radius:12px;background:#e9e5d8}
+.product-visual figcaption{font-size:11px;color:var(--muted);margin:12px 0 0}
+.product-info{min-width:0;padding:7px 0 0}
+.product-info .eyebrow{color:#856918;letter-spacing:1.7px;font-size:11px}
+.product-info h1{font:600 clamp(30px,3.4vw,46px)/1.12 'Playfair Display',serif;letter-spacing:-.6px;margin:12px 0 14px;color:var(--green)}
+.product-info h1 small{display:block;font:600 16px/1.5 'DM Sans',sans-serif;letter-spacing:0;color:var(--muted);margin-top:8px}
+.product-lead{font-size:15px;line-height:1.65;color:var(--muted);margin:0 0 18px}
+.product-facts{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;font-size:12px;font-weight:700}
+.pack-label,.availability{border:1px solid #e1dfd0;border-radius:6px;padding:7px 10px;background:#f7f6ef}
+.availability{color:#1f6437;background:#edf5ec;border-color:#d8e8d7}
+.availability.unavailable{color:#755b2b;background:#f6f0e4;border-color:#e8ddc5}
+.product-pricing{padding:19px 0 20px;border-top:1px solid #e7e0ce;border-bottom:1px solid #e7e0ce;margin-bottom:20px}
+.product-pricing>small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:6px}
+.product-pricing .price{font-size:34px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.product-pricing .price del{font-size:18px!important;vertical-align:middle}
+.product-pricing .price span{vertical-align:middle}
+.product-pricing .price span:last-child{font-size:13px!important}
+.product-action .product-order-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;font:700 15px 'DM Sans',sans-serif;margin:0;padding:12px 16px}
+.product-action .product-order-btn:hover{background:var(--deep)}
+.product-action .out-of-stock-btn{border-color:#cfcfc7!important}
+.product-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.product-contact a{border:1px solid #d8ddce;border-radius:8px;min-height:44px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--green);text-align:center;padding:8px}
+.product-contact a:hover{background:#eef3ea}
+.product-service{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.product-service>div{display:flex;gap:10px;align-items:flex-start;background:#f4f3e9;border-radius:8px;padding:12px;min-width:0}
+.product-service i{color:var(--green);margin-top:3px;font-size:16px;flex:none}
+.product-service b{font-size:12px;display:block;margin-bottom:4px}
+.product-service span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+.product-details{margin-top:44px}
+.product-section-heading{margin:0 0 18px;font:600 30px/1.25 'Playfair Display',serif;color:var(--green)}
+.product-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.product-detail-grid article{background:#fffdf8;border:1px solid #e7e0ce;border-radius:12px;padding:24px}
+.product-detail-grid i{color:#8b701e;font-size:19px;margin-bottom:10px}
+.product-detail-grid h3{font:700 16px/1.4 'DM Sans',sans-serif;margin:0 0 9px}
+.product-detail-grid p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.product-related{margin-top:44px}
+.product-related-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.product-related-head h2{margin:0}
+.product-related-head>a{font-size:13px;font-weight:700;text-decoration:underline}
+.product-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.related-tea{display:block;overflow:hidden;background:#fff;border:1px solid #e7e0ce;border-radius:12px;transition:box-shadow .2s}
+.related-tea:hover{box-shadow:0 8px 22px #123d201a}
+.related-tea img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;background:#e9e5d8}
+.related-tea>div{padding:16px}
+.related-tea h3{font:600 21px/1.3 'Playfair Display',serif;margin:0 0 5px;color:var(--green)}
+.related-tea p{color:var(--muted);font-size:12px;margin:0 0 12px}
+.related-tea b{font-size:12px;color:var(--green)}
+.product-stories{margin:22px 0 0;font-size:13px;font-weight:700;text-decoration:underline}
+.product-shell a:focus-visible,.product-shell button:focus-visible{outline:3px solid #a8842e;outline-offset:3px}
+@media(max-width:1000px){.product-shell{padding:24px 24px 55px}.product-main{gap:26px;padding:22px}.product-service{grid-template-columns:1fr}.product-visual img{aspect-ratio:1/1.15}.product-detail-grid article{padding:18px}}
+@media(max-width:767px){.product-shell{padding:18px 16px 48px}.product-breadcrumb{gap:6px;margin-bottom:16px}.product-main{grid-template-columns:1fr;gap:18px;padding:14px;border-radius:12px}.product-visual img{aspect-ratio:1.35;object-position:center 65%}.product-visual figcaption{margin-top:7px}.product-info{padding:0 3px 4px}.product-info h1{font-size:32px;margin-top:10px}.product-pricing .price{font-size:32px}.product-detail-grid{grid-template-columns:1fr;gap:10px}.product-related-grid{grid-template-columns:1fr;gap:12px}.related-tea{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:stretch}.related-tea img{height:100%;aspect-ratio:auto;min-height:108px}.related-tea>div{padding:12px}.related-tea h3{font-size:18px}.product-details,.product-related{margin-top:32px}.product-section-heading{font-size:26px}.product-service{grid-template-columns:1fr 1fr}.product-service>div{padding:10px;gap:7px}}
+@media(max-width:370px){.product-shell{padding-left:10px;padding-right:10px}.product-main{padding:11px}.product-service{grid-template-columns:1fr}.product-info h1{font-size:29px}}
+
 </style>
 
 
@@ -978,29 +1039,29 @@ Order Now
 
 <main id="main-content">
 
-<section id="tea" class="content" style="padding-top:36px">
-<nav aria-label="Breadcrumb" style="font-size:13px;color:var(--muted);margin-bottom:24px"><a href="/">Home</a> / <a href="/#tea">Our Tea</a> / Premium Green Tea — 500 gm</nav>
-<article class="garden" id="premium-green-tea" style="padding:0;gap:36px">
-<img class="garden-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt="Premium Green Tea — 500 gm – representative tea image" width="900" height="600" fetchpriority="high" decoding="async" style="max-height:420px">
-<div><div class="eyebrow">✦ Panchagarh Tea Collection</div>
-<h1 style="font:600 clamp(32px,5vw,48px)/1.12 'Playfair Display',serif;margin:12px 0">Premium Green Tea — 500 gm</h1>
-<p>Light, smooth and refreshing with a naturally clean finish.</p><p>Pack size: 500 gm · Currently out of stock</p>
-<div class="price" aria-live="polite">Loading price...</div>
-<div class="card" style="border:0;background:transparent"><button
-type="button"
-class="product-order-btn out-of-stock-btn"
-onclick="showOutOfStock(event,'Premium Green Tea')"
-aria-label="Premium Green Tea is out of stock">
+<section id="tea" class="product-shell">
+<nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#tea">Our Tea</a><span aria-hidden="true">/</span><span aria-current="page">Premium Green Tea — 500 gm</span></nav>
+<article class="product-main" id="premium-green-tea">
+<figure class="product-visual"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt="Premium Green Tea — 500 gm – representative tea image" width="900" height="600" fetchpriority="high" decoding="async"><figcaption>Representative tea image</figcaption></figure>
+<div class="product-info">
+<div class="eyebrow">✦ Panchagarh Tea Collection</div>
+<h1>Premium Green Tea <small>500 gm</small></h1>
+<p class="product-lead">Light, smooth and refreshing with a naturally clean finish.</p>
+<div class="product-facts"><span class="pack-label"><i class="fa-solid fa-box" aria-hidden="true"></i> 500 gm pack</span><span class="availability unavailable">Currently out of stock</span></div>
+<div class="product-pricing"><small>Price per pack</small><div class="price" aria-live="polite">Loading price...</div></div>
+<div class="product-action"><button aria-label="Premium Green Tea is out of stock" class="product-order-btn out-of-stock-btn" onclick="showOutOfStock(event,'Premium Green Tea')" type="button">
 
 Out of Stock <span aria-hidden="true">×</span>
-
 </button></div>
-<p>Delivery charge: ৳80 in Dhaka, ৳130 outside Dhaka. Payment options: Cash on Delivery, bKash and Nagad.</p>
-<p><a href="tel:+8801601006767"><b>Call us</b></a> · <a href="https://wa.me/8801601006767" rel="noopener" target="_blank"><b>Ask on WhatsApp</b></a></p></div></article>
-<div style="max-width:800px;margin:42px auto 0;line-height:1.7">
-<h2>A lighter tea experience</h2><p>A light, smooth cup for customers who prefer a gentler taste and clean finish.</p><h2>How to brew</h2><p>Use hot water that has cooled slightly after boiling; steep briefly and adjust to taste.</p>
-<h2>Ordering and delivery</h2><p>This product is currently unavailable. Contact us for updates, or explore our available teas. Current pricing and offers are subject to confirmation at checkout.</p>
-<h2>Explore more teas</h2><p style="text-decoration:underline"><a href="/products/premium-black-tea.html">Premium Black Tea</a> · <a href="/products/orthodox-tea.html">Orthodox Tea</a> · <a href="/products/herbal-tea.html">Herbal Tea</a></p><p><a href="/blog"><b>Read our tea stories →</b></a></p></div></section>
+<div class="product-contact"><a href="tel:+8801601006767"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call us</a><a href="https://wa.me/8801601006767" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></div>
+<div class="product-service"><div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><div><b>Nationwide delivery</b><span>Dhaka ৳80 · Outside Dhaka ৳130</span></div></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><div><b>Payment options</b><span>Cash on Delivery, bKash &amp; Nagad</span></div></div></div>
+</div></article>
+<section class="product-details" aria-labelledby="details-title"><h2 id="details-title" class="product-section-heading">About this tea</h2><div class="product-detail-grid"><article><i class="fa-solid fa-leaf" aria-hidden="true"></i><h3>A lighter tea experience</h3><p>A light, smooth cup for customers who prefer a gentler taste and clean finish.</p></article><article><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><h3>How to brew</h3><p>Use hot water that has cooled slightly after boiling; steep briefly and adjust to taste.</p></article><article><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><h3>Ordering and delivery</h3><p>This product is currently unavailable. Contact us for updates, or explore our available teas. Current pricing and offers are subject to confirmation at checkout.</p></article></div></section>
+<section class="product-related" aria-labelledby="related-title"><div class="product-related-head"><h2 id="related-title" class="product-section-heading">Explore more teas</h2><a href="/#tea">View all teas →</a></div><div class="product-related-grid"><a class="related-tea" href="/products/premium-black-tea.html"><img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt="Premium Black Tea — 500 gm – representative tea image" width="900" height="600" loading="lazy" decoding="async"><div><h3>Premium Black Tea</h3><p>500 gm · Available to order</p><b>View product <span aria-hidden="true">→</span></b></div></a>
+<a class="related-tea" href="/products/orthodox-tea.html"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt="Orthodox Tea — 500 gm – representative tea image" width="900" height="600" loading="lazy" decoding="async"><div><h3>Orthodox Tea</h3><p>500 gm · Out of stock</p><b>View product <span aria-hidden="true">→</span></b></div></a>
+<a class="related-tea" href="/products/herbal-tea.html"><img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt="Herbal Tea — 500 gm – representative tea image" width="900" height="600" loading="lazy" decoding="async"><div><h3>Herbal Tea</h3><p>500 gm · Out of stock</p><b>View product <span aria-hidden="true">→</span></b></div></a>
+</div><p class="product-stories"><a href="/blog.html">Read our tea stories →</a></p></section>
+</section>
 <button
 class="fab-order"
 type="button"
