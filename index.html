@@ -964,7 +964,7 @@ height:54px
         "@type": "Offer",
         "url": "https://panchagarhtea.com/#premium-black-tea",
         "priceCurrency": "BDT",
-        "price": "200",
+        "price": "230",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {
@@ -1170,7 +1170,7 @@ Rich aroma, deep color and a refreshing traditional taste.
 
 <div class="price">
 
-৳ 200
+৳ 230
 
 </div>
 
@@ -1620,9 +1620,9 @@ required>
 Select a tea
 </option>
 
-<!-- PRICE FIXED: 200 -->
-<option value="Premium Black Tea" data-price="200">
-Premium Black Tea — 500 gm — ৳200
+<!-- PRICE FIXED: 230 -->
+<option value="Premium Black Tea" data-price="230">
+Premium Black Tea — 500 gm — ৳230
 </option>
 
 <option value="Premium Green Tea" data-price="200" disabled>
@@ -1847,7 +1847,7 @@ let lastOrder = null;
 const PRODUCTS = {
 
 "Premium Black Tea": {
-price:200,
+price:230,
 available:true
 },
 
@@ -2416,8 +2416,22 @@ if(
 result.order
 ){
 
-lastOrder =
-result.order;
+// Keep confirmed API pricing; use submitted pricing only if fields are missing.
+const confirmedOrder = result.order;
+const invoicePrice = Number(confirmedOrder.product?.price ?? PRODUCTS[productName].price);
+const invoiceQuantity = Number(confirmedOrder.quantity ?? quantity);
+
+lastOrder = {
+...confirmedOrder,
+product: {
+...confirmedOrder.product,
+name: confirmedOrder.product?.name ?? productName,
+price: invoicePrice
+},
+quantity: invoiceQuantity,
+subtotal: confirmedOrder.subtotal ?? invoicePrice * invoiceQuantity,
+deliveryCharge: confirmedOrder.deliveryCharge ?? orderData.deliveryCharge
+};
 
 }
 
@@ -3056,7 +3070,7 @@ lastOrder.product?.name ||
 
 const price =
 Number(
-lastOrder.product?.price ||
+lastOrder.product?.price ??
 0
 );
 
@@ -3068,7 +3082,7 @@ lastOrder.quantity ||
 
 const subtotal =
 Number(
-lastOrder.subtotal ||
+lastOrder.subtotal ??
 price * quantity
 );
 
