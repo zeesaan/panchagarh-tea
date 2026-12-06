@@ -6,6 +6,23 @@
     <loc>https://panchagarhtea.com/</loc>
   </url>
 
+  <!-- Product Pages -->
+  <url>
+    <loc>https://panchagarhtea.com/products/premium-black-tea.html</loc>
+  </url>
+
+  <url>
+    <loc>https://panchagarhtea.com/products/premium-green-tea.html</loc>
+  </url>
+
+  <url>
+    <loc>https://panchagarhtea.com/products/orthodox-tea.html</loc>
+  </url>
+
+  <url>
+    <loc>https://panchagarhtea.com/products/herbal-tea.html</loc>
+  </url>
+
   <!-- Blog Index -->
   <url>
     <loc>https://panchagarhtea.com/blog.html</loc>
