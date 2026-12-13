@@ -1012,6 +1012,8 @@ html[lang="bn-BD"] .hero h1{font-size:clamp(34px,5vw,62px);line-height:1.4}
 html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html[lang="bn-BD"] .order{letter-spacing:0;text-transform:none}
 @media(max-width:600px){html[lang="bn-BD"] .hero h1{font-size:36px}html[lang="bn-BD"] .heading h2{font-size:32px}}
 </style>
+<link rel="stylesheet" href="/assets/delivery-announcement-v1.css">
+<script src="/assets/delivery-announcement-v2.js"></script>
 </head>
 <body>
 <header class="header" role="banner">
@@ -1030,6 +1032,7 @@ html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html
 </a>
 <a class="language-switch" href="https://panchagarhtea.com/products/premium-black-tea.html" lang="en-BD" hreflang="en-BD">English</a>
 </header>
+<div id="site-announcement" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <main id="main-content">
 <section class="product-shell" id="tea">
 <nav aria-label="পেজের অবস্থান" class="product-breadcrumb"><a href="/bn/">হোম</a><span aria-hidden="true">/</span><a href="/bn/#tea">আমাদের চা</a><span aria-hidden="true">/</span><span aria-current="page">প্রিমিয়াম ব্ল্যাক টি — ৫০০ গ্রাম</span></nav>
@@ -1046,7 +1049,7 @@ html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html
 এখনই অর্ডার করুন <span aria-hidden="true">→</span>
 </button></div>
 <div class="product-contact"><a href="tel:+8801601006767"><i aria-hidden="true" class="fa-solid fa-phone"></i> ফোন করুন</a><a href="https://wa.me/8801601006767" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপ</a></div>
-<div class="product-service"><div><i aria-hidden="true" class="fa-solid fa-truck-fast"></i><div><b>সারাদেশে ডেলিভারি</b><span>ঢাকায় ৳৮০ · ঢাকার বাইরে ৳১৩০</span></div></div><div><i aria-hidden="true" class="fa-solid fa-wallet"></i><div><b>পেমেন্টের সুবিধা</b><span>ক্যাশ অন ডেলিভারি, বিকাশ ও নগদ</span></div></div></div>
+<div class="product-service"><div><i aria-hidden="true" class="fa-solid fa-truck-fast"></i><div><b>সারাদেশে ডেলিভারি</b><span data-delivery-rates>অর্ডারের সময় ডেলিভারি চার্জ যাচাই করুন</span></div></div><div><i aria-hidden="true" class="fa-solid fa-wallet"></i><div><b>পেমেন্টের সুবিধা</b><span>ক্যাশ অন ডেলিভারি, বিকাশ ও নগদ</span></div></div></div>
 </div></article>
 <section aria-labelledby="details-title" class="product-details"><h2 class="product-section-heading" id="details-title">এই চা সম্পর্কে</h2><div class="product-detail-grid"><article><i aria-hidden="true" class="fa-solid fa-leaf"></i><h3>গাঢ় ও ঐতিহ্যবাহী স্বাদের চা</h3><p>গাঢ় রং ও সমৃদ্ধ সুবাস উপভোগ করুন। পছন্দমতো রং চা অথবা দুধ-চিনি দিয়ে পান করুন।</p></article><article><i aria-hidden="true" class="fa-solid fa-mug-hot"></i><h3>চা তৈরির পদ্ধতি</h3><p>সদ্য ফোটানো পানিতে চা পাতা দিন, পছন্দমতো ঘনত্ব হওয়া পর্যন্ত রাখুন, তারপর ছেঁকে নিন। দুধ চায়ের জন্য দুধ ও স্বাদমতো চিনি যোগ করুন।</p></article><article><i aria-hidden="true" class="fa-solid fa-truck-fast"></i><h3>অর্ডার ও ডেলিভারি</h3><p>এখনই অর্ডার করুন বাটনে ক্লিক করে ঠিকানা দিন, বর্তমান মূল্য যাচাই করুন এবং অর্ডার জমা দিন। চূড়ান্ত মূল্য ও অফার অর্ডারের সময় নিশ্চিত করা হবে।</p></article></div></section>
 <section aria-labelledby="related-title" class="product-related"><div class="product-related-head"><h2 class="product-section-heading" id="related-title">আরও চা দেখুন</h2><a href="/bn/#tea">সব চা দেখুন →</a></div><div class="product-related-grid"><a class="related-tea" href="/bn/products/premium-green-tea.html"><img alt="প্রিমিয়াম গ্রিন টি — ৫০০ গ্রাম, নমুনা ছবি" decoding="async" height="600" loading="lazy" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=90" width="900"/><div><h3>প্রিমিয়াম গ্রিন টি</h3><p>৫০০ গ্রাম · স্টক শেষ</p><b>পণ্য দেখুন <span aria-hidden="true">→</span></b></div></a>
@@ -1175,7 +1178,8 @@ html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html
 <option value="">
 জেলা / শহর নির্বাচন করুন
 </option>
-<option value="Dhaka">ঢাকা</option>
+<option value="Dhaka">ঢাকা সিটি</option>
+<option value="Dhaka Outside City">ঢাকা জেলা (সিটির বাইরে)</option>
 <option value="Chattogram">চট্টগ্রাম</option>
 <option value="Sylhet">সিলেট</option>
 <option value="Rajshahi">রাজশাহী</option>
@@ -1291,7 +1295,7 @@ const API_URL =
 
 let lastOrder = null;
 const BN_PRODUCT_NAMES = {"Premium Black Tea": "প্রিমিয়াম ব্ল্যাক টি", "Premium Green Tea": "প্রিমিয়াম গ্রিন টি", "Orthodox Tea": "অর্থোডক্স চা", "Herbal Tea": "হারবাল চা"};
-const BN_ERRORS = {"The product price has changed. Please review your order and submit again.": "পণ্যের মূল্য পরিবর্তিত হয়েছে। অর্ডার যাচাই করে আবার জমা দিন।", "Name, phone number and delivery address are required": "নাম, ফোন নম্বর ও ডেলিভারি ঠিকানা আবশ্যক।", "Product is required": "পণ্য নির্বাচন করুন।", "Product not found": "পণ্য পাওয়া যায়নি।", "Invalid product price": "পণ্যের মূল্য সঠিক নয়।", "Invalid product ID": "পণ্যের আইডি সঠিক নয়।"};
+const BN_ERRORS = {"The delivery charge has changed. Please review your order and submit again.": "ডেলিভারি চার্জ পরিবর্তিত হয়েছে। অর্ডার যাচাই করে আবার জমা দিন।", "The product price has changed. Please review your order and submit again.": "পণ্যের মূল্য পরিবর্তিত হয়েছে। অর্ডার যাচাই করে আবার জমা দিন।", "Name, phone number and delivery address are required": "নাম, ফোন নম্বর ও ডেলিভারি ঠিকানা আবশ্যক।", "Product is required": "পণ্য নির্বাচন করুন।", "Product not found": "পণ্য পাওয়া যায়নি।", "Invalid product price": "পণ্যের মূল্য সঠিক নয়।", "Invalid product ID": "পণ্যের আইডি সঠিক নয়।"};
 
 const PRODUCTS = {
 
@@ -1538,6 +1542,7 @@ return;
 
 updateOrderTotal();
 refreshProductPrices();
+window.PanchagarhDelivery.refresh();
 
 modal.classList.add("show");
 
@@ -1588,13 +1593,7 @@ closeStockModal();
 );
 
 function getDeliveryCharge(city){
-
-if(!city){
-return 0;
-}
-
-return city === "Dhaka" ? 80 : 130;
-
+  return window.PanchagarhDelivery.charge(city);
 }
 
 function updateOrderTotal(){
@@ -1622,7 +1621,7 @@ productSelect.options[productSelect.selectedIndex];
 
 if(!selectedOption || !selectedOption.value){
 subtotalElement.textContent = "৳০";
-deliveryElement.textContent = citySelect.value ? "৳" + getDeliveryCharge(citySelect.value).toLocaleString("bn-BD") : "জেলা নির্বাচন করুন";
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
 totalElement.textContent = "৳০";
 return;
 }
@@ -1631,7 +1630,7 @@ const productName = selectedOption.value;
 
 if(!PRODUCTS[productName] || !PRODUCTS[productName].available){
 subtotalElement.textContent = "৳০";
-deliveryElement.textContent = citySelect.value ? "৳" + getDeliveryCharge(citySelect.value).toLocaleString("bn-BD") : "জেলা নির্বাচন করুন";
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
 totalElement.textContent = "৳০";
 return;
 }
@@ -1639,18 +1638,18 @@ return;
 const price = PRODUCTS[productName].price;
 if (!Number.isFinite(price) || price <= 0) {
   subtotalElement.textContent = "মূল্য পাওয়া যাচ্ছে না";
-  deliveryElement.textContent = citySelect.value ? "৳" + getDeliveryCharge(citySelect.value).toLocaleString("bn-BD") : "জেলা নির্বাচন করুন";
+  deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
   totalElement.textContent = "—";
   return;
 }
 const quantity = Number(quantityInput.value) || 1;
 const subtotal = Math.round(price * quantity * 100) / 100;
 const deliveryCharge = getDeliveryCharge(citySelect.value);
-const total = Math.round((subtotal + deliveryCharge) * 100) / 100;
+const total = deliveryCharge === null ? null : Math.round((subtotal + deliveryCharge) * 100) / 100;
 
 subtotalElement.textContent = "৳" + subtotal.toLocaleString("bn-BD");
-deliveryElement.textContent = citySelect.value ? "৳" + deliveryCharge.toLocaleString("bn-BD") : "জেলা নির্বাচন করুন";
-totalElement.textContent = "৳" + total.toLocaleString("bn-BD");
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
+totalElement.textContent = total === null ? "—" : "৳" + total.toLocaleString("bn-BD");
 
 }
 
@@ -1905,12 +1904,24 @@ return;
 }
 
 const displayedPrice = PRODUCTS[productName].price;
+const displayedDeliveryCharge = getDeliveryCharge(city);
 submitButton.disabled = true;
 submitButton.textContent = "মূল্য যাচাই হচ্ছে...";
 
 try{
 
-const refreshed = await refreshProductPrices();
+const [refreshed, deliveryRefreshed] = await Promise.all([
+  refreshProductPrices(), window.PanchagarhDelivery.refresh()
+]);
+const verifiedDeliveryCharge = getDeliveryCharge(city);
+if (!deliveryRefreshed || verifiedDeliveryCharge === null) {
+  showOrderError("ডেলিভারি চার্জ যাচাই করা যায়নি। আবার চেষ্টা করুন।");
+  return;
+}
+if (displayedDeliveryCharge !== verifiedDeliveryCharge) {
+  showOrderError("ডেলিভারি চার্জ আপডেট হয়েছে। নতুন মোট মূল্য যাচাই করে আবার অর্ডার জমা দিন।");
+  return;
+}
 const current = PRODUCTS[productName];
 if (!refreshed || !Number.isFinite(current.price) || current.price <= 0 || !current.id) {
   showOrderError("বর্তমান মূল্য যাচাই করা যায়নি। আবার চেষ্টা করুন।");
@@ -1932,8 +1943,9 @@ if (document.getElementById("orderProduct").value !== productName ||
 }
 const orderData = {
   name, phone, address, city,
-  deliveryCharge: getDeliveryCharge(city),
-  total: Math.round((current.price * quantity + getDeliveryCharge(city)) * 100) / 100,
+  deliveryCharge: verifiedDeliveryCharge,
+  expectedDeliveryCharge: verifiedDeliveryCharge,
+  total: Math.round((current.price * quantity + verifiedDeliveryCharge) * 100) / 100,
   payment,
   expectedUnitPrice: current.price,
   productId: current.id,
@@ -1981,33 +1993,32 @@ result.message ||
 
 }
 
+lastOrder = null;
 if(
 result.order
 ){
 
-// Keep confirmed API pricing; use submitted pricing only if fields are missing.
-const confirmedOrder = result.order;
-const invoicePrice = Number(confirmedOrder.product?.price ?? ((orderData.total - orderData.deliveryCharge) / quantity));
-const invoiceQuantity = Number(confirmedOrder.quantity ?? quantity);
-
-lastOrder = {
-...confirmedOrder,
-product: {
-...confirmedOrder.product,
-name: confirmedOrder.product?.name ?? productName,
-price: invoicePrice
-},
-quantity: invoiceQuantity,
-subtotal: confirmedOrder.subtotal ?? invoicePrice * invoiceQuantity,
-deliveryCharge: confirmedOrder.deliveryCharge ?? orderData.deliveryCharge
-};
+// Store the server-confirmed order snapshot, including zero delivery charge.
+// Never reconstruct invoice amounts from the current delivery policy or request.
+try {
+  lastOrder = window.PanchagarhDelivery.confirmedInvoiceOrder(result.order);
+} catch (invoiceError) {
+  lastOrder = null;
+  console.error('Order accepted, but confirmed invoice amounts are unavailable:', invoiceError);
+}
 
 }
 
 success.classList.add("show");
 
+if (!lastOrder) {
+  invoiceButton.style.display = "none";
+  mobileOrderToast.classList.remove("show");
+  alert("অর্ডার গ্রহণ করা হয়েছে, কিন্তু ইনভয়েস এখন পাওয়া যাচ্ছে না। অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন; আবার অর্ডার করবেন না।");
+}
+
 if(
-result.order
+lastOrder
 ){
 
 invoiceButton.style.display =
@@ -2657,8 +2668,7 @@ price * quantity
 
 const invoiceDeliveryCharge =
 Number(
-lastOrder.deliveryCharge ??
-getDeliveryCharge(lastOrder.customer?.city || "")
+lastOrder.deliveryCharge
 );
 
 const invoiceGrandTotal = Number(lastOrder.total ?? (subtotal + invoiceDeliveryCharge));
@@ -2750,7 +2760,7 @@ doc.setTextColor(gray[0],gray[1],gray[2]);
 doc.text("Delivery Charge",25,188);
 doc.setFont("helvetica","bold");
 doc.setTextColor(green[0],green[1],green[2]);
-doc.text("BDT " + invoiceDeliveryCharge.toLocaleString("en-BD"),70,188);
+doc.text(window.PanchagarhDelivery.invoiceDeliveryLabel(invoiceDeliveryCharge),70,188);
 
 /* PAYMENT */
 
@@ -3010,6 +3020,7 @@ button.innerHTML =
 
 }
 
+document.addEventListener("panchagarh:delivery-settings", updateOrderTotal);
 updateOrderTotal();
 refreshProductPrices();
 // Refresh an already-open website without requiring a page reload.

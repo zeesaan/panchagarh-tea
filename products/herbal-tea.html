@@ -1011,6 +1011,8 @@ height:54px
 }
 </script>
 
+<link rel="stylesheet" href="/assets/delivery-announcement-v1.css">
+<script src="/assets/delivery-announcement-v2.js"></script>
 </head>
 
 <body>
@@ -1036,6 +1038,7 @@ Order Now
 </a>
 
 </header>
+<div id="site-announcement" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
 <main id="main-content">
 
@@ -1054,7 +1057,7 @@ Order Now
 Out of Stock <span aria-hidden="true">×</span>
 </button></div>
 <div class="product-contact"><a href="tel:+8801601006767"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call us</a><a href="https://wa.me/8801601006767" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></div>
-<div class="product-service"><div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><div><b>Nationwide delivery</b><span>Dhaka ৳80 · Outside Dhaka ৳130</span></div></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><div><b>Payment options</b><span>Cash on Delivery, bKash &amp; Nagad</span></div></div></div>
+<div class="product-service"><div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><div><b>Nationwide delivery</b><span data-delivery-rates>Delivery charge confirmed at checkout</span></div></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><div><b>Payment options</b><span>Cash on Delivery, bKash &amp; Nagad</span></div></div></div>
 </div></article>
 <section class="product-details" aria-labelledby="details-title"><h2 id="details-title" class="product-section-heading">About this tea</h2><div class="product-detail-grid"><article><i class="fa-solid fa-leaf" aria-hidden="true"></i><h3>A gentle herbal cup</h3><p>A herbal blend intended for a relaxed tea break. Contact us to confirm the ingredients before ordering if you have dietary restrictions.</p></article><article><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><h3>How to brew</h3><p>Follow any instructions on the packet; steep in hot water to your preferred strength.</p></article><article><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><h3>Ordering and delivery</h3><p>This product is currently unavailable. Contact us for updates, or explore our available teas. Current pricing and offers are subject to confirmation at checkout.</p></article></div></section>
 <section class="product-related" aria-labelledby="related-title"><div class="product-related-head"><h2 id="related-title" class="product-section-heading">Explore more teas</h2><a href="/#tea">View all teas →</a></div><div class="product-related-grid"><a class="related-tea" href="/products/premium-green-tea.html"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt="Premium Green Tea — 500 gm – representative tea image" width="900" height="600" loading="lazy" decoding="async"><div><h3>Premium Green Tea</h3><p>500 gm · Out of stock</p><b>View product <span aria-hidden="true">→</span></b></div></a>
@@ -1308,7 +1311,8 @@ required>
 Select your city
 </option>
 
-<option value="Dhaka">Dhaka</option>
+<option value="Dhaka">Dhaka City</option>
+<option value="Dhaka Outside City">Dhaka District (Outside City)</option>
 <option value="Chattogram">Chattogram</option>
 <option value="Sylhet">Sylhet</option>
 <option value="Rajshahi">Rajshahi</option>
@@ -1710,6 +1714,7 @@ return;
 
 updateOrderTotal();
 refreshProductPrices();
+window.PanchagarhDelivery.refresh();
 
 modal.classList.add("show");
 
@@ -1760,13 +1765,7 @@ closeStockModal();
 );
 
 function getDeliveryCharge(city){
-
-if(!city){
-return 0;
-}
-
-return city === "Dhaka" ? 80 : 130;
-
+  return window.PanchagarhDelivery.charge(city);
 }
 
 function updateOrderTotal(){
@@ -1794,7 +1793,7 @@ productSelect.options[productSelect.selectedIndex];
 
 if(!selectedOption || !selectedOption.value){
 subtotalElement.textContent = "৳0";
-deliveryElement.textContent = citySelect.value ? "৳" + getDeliveryCharge(citySelect.value).toLocaleString("en-BD") : "Select city";
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
 totalElement.textContent = "৳0";
 return;
 }
@@ -1803,7 +1802,7 @@ const productName = selectedOption.value;
 
 if(!PRODUCTS[productName] || !PRODUCTS[productName].available){
 subtotalElement.textContent = "৳0";
-deliveryElement.textContent = citySelect.value ? "৳" + getDeliveryCharge(citySelect.value).toLocaleString("en-BD") : "Select city";
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
 totalElement.textContent = "৳0";
 return;
 }
@@ -1811,18 +1810,18 @@ return;
 const price = PRODUCTS[productName].price;
 if (!Number.isFinite(price) || price <= 0) {
   subtotalElement.textContent = "Price unavailable";
-  deliveryElement.textContent = citySelect.value ? "৳" + getDeliveryCharge(citySelect.value).toLocaleString("en-BD") : "Select city";
+  deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
   totalElement.textContent = "—";
   return;
 }
 const quantity = Number(quantityInput.value) || 1;
 const subtotal = Math.round(price * quantity * 100) / 100;
 const deliveryCharge = getDeliveryCharge(citySelect.value);
-const total = Math.round((subtotal + deliveryCharge) * 100) / 100;
+const total = deliveryCharge === null ? null : Math.round((subtotal + deliveryCharge) * 100) / 100;
 
 subtotalElement.textContent = "৳" + subtotal.toLocaleString("en-BD");
-deliveryElement.textContent = citySelect.value ? "৳" + deliveryCharge.toLocaleString("en-BD") : "Select city";
-totalElement.textContent = "৳" + total.toLocaleString("en-BD");
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
+totalElement.textContent = total === null ? "—" : "৳" + total.toLocaleString("en-BD");
 
 }
 
@@ -2077,12 +2076,24 @@ return;
 }
 
 const displayedPrice = PRODUCTS[productName].price;
+const displayedDeliveryCharge = getDeliveryCharge(city);
 submitButton.disabled = true;
 submitButton.textContent = "Checking price...";
 
 try{
 
-const refreshed = await refreshProductPrices();
+const [refreshed, deliveryRefreshed] = await Promise.all([
+  refreshProductPrices(), window.PanchagarhDelivery.refresh()
+]);
+const verifiedDeliveryCharge = getDeliveryCharge(city);
+if (!deliveryRefreshed || verifiedDeliveryCharge === null) {
+  showOrderError("Unable to verify the delivery charge. Please try again.");
+  return;
+}
+if (displayedDeliveryCharge !== verifiedDeliveryCharge) {
+  showOrderError("The delivery charge has been updated. Please review the new total and submit again.");
+  return;
+}
 const current = PRODUCTS[productName];
 if (!refreshed || !Number.isFinite(current.price) || current.price <= 0 || !current.id) {
   showOrderError("Unable to verify the current price. Please try again.");
@@ -2104,8 +2115,9 @@ if (document.getElementById("orderProduct").value !== productName ||
 }
 const orderData = {
   name, phone, address, city,
-  deliveryCharge: getDeliveryCharge(city),
-  total: Math.round((current.price * quantity + getDeliveryCharge(city)) * 100) / 100,
+  deliveryCharge: verifiedDeliveryCharge,
+  expectedDeliveryCharge: verifiedDeliveryCharge,
+  total: Math.round((current.price * quantity + verifiedDeliveryCharge) * 100) / 100,
   payment,
   expectedUnitPrice: current.price,
   productId: current.id,
@@ -2153,33 +2165,32 @@ result.message ||
 
 }
 
+lastOrder = null;
 if(
 result.order
 ){
 
-// Keep confirmed API pricing; use submitted pricing only if fields are missing.
-const confirmedOrder = result.order;
-const invoicePrice = Number(confirmedOrder.product?.price ?? ((orderData.total - orderData.deliveryCharge) / quantity));
-const invoiceQuantity = Number(confirmedOrder.quantity ?? quantity);
-
-lastOrder = {
-...confirmedOrder,
-product: {
-...confirmedOrder.product,
-name: confirmedOrder.product?.name ?? productName,
-price: invoicePrice
-},
-quantity: invoiceQuantity,
-subtotal: confirmedOrder.subtotal ?? invoicePrice * invoiceQuantity,
-deliveryCharge: confirmedOrder.deliveryCharge ?? orderData.deliveryCharge
-};
+// Store the server-confirmed order snapshot, including zero delivery charge.
+// Never reconstruct invoice amounts from the current delivery policy or request.
+try {
+  lastOrder = window.PanchagarhDelivery.confirmedInvoiceOrder(result.order);
+} catch (invoiceError) {
+  lastOrder = null;
+  console.error('Order accepted, but confirmed invoice amounts are unavailable:', invoiceError);
+}
 
 }
 
 success.classList.add("show");
 
+if (!lastOrder) {
+  invoiceButton.style.display = "none";
+  mobileOrderToast.classList.remove("show");
+  alert("Your order was accepted, but the invoice is unavailable. Please contact us; do not place the order again.");
+}
+
 if(
-result.order
+lastOrder
 ){
 
 invoiceButton.style.display =
@@ -2314,7 +2325,7 @@ async function downloadInvoice(){
 if(!lastOrder){
 
 alert(
-"Invoice information is not available. Please place the order again."
+"Invoice information is not available. Please contact us; do not place the order again."
 );
 
 return;
@@ -2829,8 +2840,7 @@ price * quantity
 
 const invoiceDeliveryCharge =
 Number(
-lastOrder.deliveryCharge ??
-getDeliveryCharge(lastOrder.customer?.city || "")
+lastOrder.deliveryCharge
 );
 
 const invoiceGrandTotal = Number(lastOrder.total ?? (subtotal + invoiceDeliveryCharge));
@@ -2922,7 +2932,7 @@ doc.setTextColor(gray[0],gray[1],gray[2]);
 doc.text("Delivery Charge",25,188);
 doc.setFont("helvetica","bold");
 doc.setTextColor(green[0],green[1],green[2]);
-doc.text("BDT " + invoiceDeliveryCharge.toLocaleString("en-BD"),70,188);
+doc.text(window.PanchagarhDelivery.invoiceDeliveryLabel(invoiceDeliveryCharge),70,188);
 
 /* PAYMENT */
 
@@ -3182,6 +3192,7 @@ button.innerHTML =
 
 }
 
+document.addEventListener("panchagarh:delivery-settings", updateOrderTotal);
 updateOrderTotal();
 refreshProductPrices();
 // Refresh an already-open website without requiring a page reload.
