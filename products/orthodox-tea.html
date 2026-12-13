@@ -1012,7 +1012,7 @@ height:54px
 </script>
 
 <link rel="stylesheet" href="/assets/delivery-announcement-v1.css">
-<script src="/assets/delivery-announcement-v2.js"></script>
+<script src="/assets/delivery-announcement-v3.js"></script>
 </head>
 
 <body>
@@ -1185,6 +1185,7 @@ style="display:none;">
 Download Invoice
 
 </button>
+<a id="orderTrackingLink" hidden style="display:none" rel="noopener" target="_blank" class="invoice-download-btn">Track order — save this link</a>
 
 </div>
 
@@ -1419,6 +1420,7 @@ Nagad
 
 </div>
 
+<div class="order-form-group"><label for="orderCoupon">Coupon code (optional)</label><input class="order-input" id="orderCoupon" maxlength="24" autocomplete="off"><button type="button" id="applyCoupon" class="order-input" style="margin-top:6px;cursor:pointer">Apply coupon</button><small id="couponStatus" role="status" aria-live="polite"></small></div>
 <div class="order-total" style="display:block">
 
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700">
@@ -1426,7 +1428,7 @@ Nagad
 <strong id="orderSubtotal" style="font-size:16px">৳0</strong>
 </div>
 
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700">
+<div style="display:flex;justify-content:space-between;margin-bottom:6px;font-weight:700;display:none" id="couponRow"><span>Coupon discount</span><strong id="couponDiscount">৳0</strong></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700">
 <span>Delivery Charge</span>
 <strong id="orderDeliveryCharge" style="font-size:16px">Select city</strong>
 </div>
@@ -1688,6 +1690,7 @@ invoiceButton.style.display =
 "none";
 
 lastOrder = null;
+window.PanchagarhSales.showTracking(null);
 
 if(
 productName &&
@@ -1764,11 +1767,12 @@ closeStockModal();
 }
 );
 
-function getDeliveryCharge(city){
-  return window.PanchagarhDelivery.charge(city);
+function getDeliveryCharge(city,subtotal=0){
+  return window.PanchagarhDelivery.charge(city,subtotal);
 }
 
 function updateOrderTotal(){
+ document.getElementById("couponRow").style.display="none";
 
 const productSelect =
 document.getElementById("orderProduct");
@@ -1815,12 +1819,17 @@ if (!Number.isFinite(price) || price <= 0) {
   return;
 }
 const quantity = Number(quantityInput.value) || 1;
-const subtotal = Math.round(price * quantity * 100) / 100;
-const deliveryCharge = getDeliveryCharge(citySelect.value);
+const gross = Math.round(price * quantity * 100) / 100;
+const coupon = window.PanchagarhSales.appliedQuote(productName,quantity,citySelect.value);
+const discount = coupon?.price===price ? coupon.couponDiscount : 0;
+const subtotal = Math.round((gross-discount)*100)/100;
+const deliveryCharge = getDeliveryCharge(citySelect.value,subtotal);
 const total = deliveryCharge === null ? null : Math.round((subtotal + deliveryCharge) * 100) / 100;
+document.getElementById('couponRow').style.display=discount?'flex':'none';
+document.getElementById('couponDiscount').textContent='−৳'+discount.toLocaleString(document.documentElement.lang==='bn'?'bn-BD':'en-BD');
 
-subtotalElement.textContent = "৳" + subtotal.toLocaleString("en-BD");
-deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
+subtotalElement.textContent = "৳" + gross.toLocaleString("en-BD");
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value,subtotal);
 totalElement.textContent = total === null ? "—" : "৳" + total.toLocaleString("en-BD");
 
 }
@@ -2076,7 +2085,13 @@ return;
 }
 
 const displayedPrice = PRODUCTS[productName].price;
-const displayedDeliveryCharge = getDeliveryCharge(city);
+const couponCode=window.PanchagarhSales.code();
+const appliedCoupon=window.PanchagarhSales.appliedQuote(productName,quantity,city);
+if(couponCode&&(!appliedCoupon||appliedCoupon.price!==displayedPrice)){showOrderError("Apply the coupon before submitting.");return;}
+if(!Number.isInteger(quantity)||quantity<1||quantity>20){showOrderError("Quantity must be 1 to 20.");return;}
+const displayedDiscount=appliedCoupon?.couponDiscount??0;
+const displayedSubtotal=Math.round((displayedPrice*quantity-displayedDiscount)*100)/100;
+const displayedDeliveryCharge = getDeliveryCharge(city,displayedSubtotal);
 submitButton.disabled = true;
 submitButton.textContent = "Checking price...";
 
@@ -2085,7 +2100,7 @@ try{
 const [refreshed, deliveryRefreshed] = await Promise.all([
   refreshProductPrices(), window.PanchagarhDelivery.refresh()
 ]);
-const verifiedDeliveryCharge = getDeliveryCharge(city);
+const verifiedDeliveryCharge = getDeliveryCharge(city,displayedSubtotal);
 if (!deliveryRefreshed || verifiedDeliveryCharge === null) {
   showOrderError("Unable to verify the delivery charge. Please try again.");
   return;
@@ -2113,11 +2128,24 @@ if (document.getElementById("orderProduct").value !== productName ||
   showOrderError("Your order details changed. Please review and submit again.");
   return;
 }
+const confirmedQuote=await window.PanchagarhSales.quote(current.id,quantity,city,couponCode);
+if(confirmedQuote.price!==current.price||confirmedQuote.couponDiscount!==displayedDiscount||confirmedQuote.deliveryCharge!==verifiedDeliveryCharge||window.PanchagarhSales.code()!==couponCode||document.getElementById('orderProduct').value!==productName||Number(document.getElementById('orderQuantity').value)!==quantity||document.getElementById('orderCity').value!==city){window.PanchagarhSales.invalidate();showOrderError("Price or coupon changed. Review your order and submit again.");return;}
+if (document.getElementById("orderProduct").value !== productName ||
+    Number(document.getElementById("orderQuantity").value) !== quantity ||
+    document.getElementById("orderCity").value !== city ||
+    document.getElementById("orderName").value.trim() !== name ||
+    document.getElementById("orderPhone").value.trim() !== phone ||
+    document.getElementById("orderAddress").value.trim() !== address ||
+    document.getElementById("orderPayment").value !== payment) {
+  showOrderError("Your order details changed. Please review and submit again.");
+  return;
+}
 const orderData = {
   name, phone, address, city,
   deliveryCharge: verifiedDeliveryCharge,
   expectedDeliveryCharge: verifiedDeliveryCharge,
-  total: Math.round((current.price * quantity + verifiedDeliveryCharge) * 100) / 100,
+  total: confirmedQuote.total,
+  expectedTotal: confirmedQuote.total, couponCode, expectedCouponDiscount: confirmedQuote.couponDiscount,
   payment,
   expectedUnitPrice: current.price,
   productId: current.id,
@@ -2151,10 +2179,7 @@ orderData
 const result =
 await response.json();
 
-console.log(
-"API response:",
-result
-);
+
 
 if(!response.ok){
 
@@ -2166,6 +2191,7 @@ result.message ||
 }
 
 lastOrder = null;
+window.PanchagarhSales.showTracking(null);
 if(
 result.order
 ){
@@ -2174,6 +2200,7 @@ result.order
 // Never reconstruct invoice amounts from the current delivery policy or request.
 try {
   lastOrder = window.PanchagarhDelivery.confirmedInvoiceOrder(result.order);
+  window.PanchagarhSales.showTracking(lastOrder);
 } catch (invoiceError) {
   lastOrder = null;
   console.error('Order accepted, but confirmed invoice amounts are unavailable:', invoiceError);
@@ -2201,6 +2228,7 @@ mobileOrderToast.classList.add("show");
 }
 
 form.reset();
+document.getElementById("couponRow").style.display="none";
 
 document.getElementById("orderSubtotal").textContent = "৳0";
 document.getElementById("orderDeliveryCharge").textContent = "Select city";
@@ -2845,7 +2873,8 @@ lastOrder.deliveryCharge
 
 const invoiceGrandTotal = Number(lastOrder.total ?? (subtotal + invoiceDeliveryCharge));
 const invoiceRegularPrice = Number(lastOrder.product?.regularPrice ?? price);
-const invoiceDiscount = Number(lastOrder.discountTotal ?? 0);
+const invoiceCoupon = Number(lastOrder.couponDiscount ?? 0);
+const invoiceDiscount = Number(lastOrder.discountTotal ?? 0) - invoiceCoupon;
 
 doc.setFillColor(
 250,
@@ -2904,7 +2933,7 @@ doc.setFont(
 
 doc.text(
 "BDT " +
-subtotal.toLocaleString(
+Number(lastOrder.merchandiseSubtotal ?? (subtotal + invoiceCoupon)).toLocaleString(
 "en-BD"
 ),
 163,
@@ -3056,6 +3085,8 @@ if (lastOrder.product?.offerActive === true && invoiceDiscount > 0) {
   doc.text("Total discount: BDT " + invoiceDiscount.toLocaleString("en-BD"), 25, 221);
 }
 
+if(invoiceCoupon>0){doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("Coupon discount: BDT "+invoiceCoupon.toLocaleString("en-BD")+" (deducted from total)",25,227);}
+if(/^[a-f0-9]{64}$/.test(lastOrder.trackingToken||'') && typeof doc.textWithLink==='function'){doc.setFontSize(9);doc.textWithLink('Track order online',18,251,{url:window.PanchagarhSales.trackingURL(lastOrder.trackingToken)});}
 /* THANK YOU */
 
 doc.setTextColor(
@@ -3206,6 +3237,7 @@ document.addEventListener("visibilitychange", () => {
 </script>
 
 <footer>
+<div style="text-align:center;padding:8px"><a style="color:inherit" href="/track-order.html">Track your order</a></div>
 
 <div class="foot">
 
