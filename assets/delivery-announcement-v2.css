@@ -1,0 +1,37 @@
+/* Only the new announcement strip; existing site styles are untouched. */
+#site-announcement {
+  background: var(--green, #123d20);
+  color: #fffdf7;
+  padding: 9px 6%;
+  border-bottom: 1px solid var(--gold, #c9a646);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#site-announcement[hidden] { display: none !important; }
+
+/* Scoped product badge: do not change existing cards, prices or buttons. */
+.dhaka-delivery-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 9px;
+  padding: 6px 9px;
+  border: 1px solid #d5e6d5;
+  border-radius: 5px;
+  background: #edf5ec;
+  color: #20542e;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.dhaka-delivery-badge svg { flex: 0 0 20px; }
+.dhaka-delivery-badge strong { font-weight: 700; }
+.dhaka-delivery-badge small { display: block; font-size: 11px; margin-top: 2px; }
+.dhaka-delivery-badge small[hidden] { display: none; }
