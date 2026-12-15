@@ -951,6 +951,8 @@ height:54px
 
 <link rel="stylesheet" href="/assets/delivery-announcement-v2.css">
 <script src="/assets/delivery-announcement-v4.js"></script>
+<link rel="stylesheet" href="/assets/growth-v1.css">
+<script src="/assets/growth-v1.js"></script>
 </head>
 
 <body>
@@ -1795,6 +1797,7 @@ function renderLivePrice(name, price, productId = null, pricing = {}) {
   product.regularPrice = pricing.regularPrice ?? price;
   product.offerActive = pricing.offerActive === true;
   const valid = Number.isFinite(price) && price > 0;
+  try { window.PanchagarhGrowth?.price(name, product.available, valid, pricing); } catch (e) { console.warn("Optional product display unavailable"); }
   const display = valid ? "৳" + price.toLocaleString("en-BD") : "Price unavailable";
   const card = document.getElementById(PRODUCT_CARD_IDS[name]);
   const priceElement = card?.querySelector(".price");
@@ -2004,6 +2007,7 @@ refreshProductPrices();
 window.PanchagarhDelivery.refresh();
 
 modal.classList.add("show");
+try { window.PanchagarhGrowth?.checkout(productSelect.value); } catch (e) {}
 
 document.body.style.overflow =
 "hidden";
@@ -2485,6 +2489,7 @@ result.order
 try {
   lastOrder = window.PanchagarhDelivery.confirmedInvoiceOrder(result.order);
   window.PanchagarhSales.showTracking(lastOrder);
+  try { window.PanchagarhGrowth?.accepted(lastOrder); } catch (e) { console.warn("Optional reorder unavailable"); }
 } catch (invoiceError) {
   lastOrder = null;
   console.error('Order accepted, but confirmed invoice amounts are unavailable:', invoiceError);
