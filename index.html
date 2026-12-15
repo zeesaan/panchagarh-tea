@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Panchagarh Tea – Buy Premium Tea Online in Bangladesh</title>
-<meta name="description" content="description" content="Buy authentic Panchagarh tea online in Bangladesh. Enjoy premium quality black tea, rich aroma, nationwide home delivery and Cash on Delivery..">
+<title>Buy Tea Online in Bangladesh | Panchagarh Tea</title>
+<meta name="description" content="Buy Panchagarh tea online in Bangladesh. Explore black tea, green tea and other tea varieties, check current prices and order with home delivery and cash on delivery.">
 <meta name="author" content="Panchagarh Tea">
 <meta name="application-name" content="Panchagarh Tea">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -15,7 +15,6 @@
 <link rel="canonical" href="https://panchagarhtea.com/">
 
 <!-- Favicons -->
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
@@ -24,14 +23,14 @@
 <meta property="og:locale" content="en_BD">
 <meta property="og:site_name" content="Panchagarh Tea">
 <meta property="og:url" content="https://panchagarhtea.com/">
-<meta property="og:title" content="Panchagarh Tea – Buy Premium Tea Online in Bangladesh">
-<meta property="og:description" content="Buy authentic Panchagarh tea online. Enjoy rich aroma, premium quality and nationwide home delivery. Order 500 gm black tea with Cash on Delivery.">
+<meta property="og:title" content="Buy Tea Online in Bangladesh | Panchagarh Tea">
+<meta property="og:description" content="Buy Panchagarh tea online in Bangladesh. Explore black tea, green tea and other tea varieties, check current prices and order with home delivery and cash on delivery.">
 <meta property="og:image" content="https://panchagarhtea.com/panchagarh-tea-green-logo.png">
 <meta property="og:image:alt" content="Panchagarh Tea - authentic tea from Bangladesh">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Panchagarh Tea – Buy Premium Tea Online in Bangladesh">
-<meta name="twitter:description" content="Buy authentic Panchagarh tea online. Enjoy rich aroma, premium quality and nationwide home delivery. Order 500 gm black tea with Cash on Delivery.">
+<meta name="twitter:title" content="Buy Tea Online in Bangladesh | Panchagarh Tea">
+<meta name="twitter:description" content="Buy Panchagarh tea online in Bangladesh. Explore black tea, green tea and other tea varieties, check current prices and order with home delivery and cash on delivery.">
 <meta name="twitter:image" content="https://panchagarhtea.com/panchagarh-tea-green-logo.png">
 <meta name="twitter:image:alt" content="Panchagarh Tea - authentic tea from Bangladesh">
 
@@ -853,7 +852,7 @@ height:54px
 </style>
 
 
-<script type="application/ld+json">
+<script type="application/ld+json" id="pt-seo-graph">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -901,8 +900,8 @@ height:54px
       "@type": "WebPage",
       "@id": "https://panchagarhtea.com/#webpage",
       "url": "https://panchagarhtea.com/",
-      "name": "Panchagarh Tea – Buy Premium Tea Online in Bangladesh",
-      "description": "Buy authentic Panchagarh tea online. Enjoy rich aroma, premium quality and nationwide home delivery. Order 500 gm black tea with Cash on Delivery.",
+      "name": "Buy Tea Online in Bangladesh | Panchagarh Tea",
+      "description": "Buy Panchagarh tea online in Bangladesh. Explore black tea, green tea and other tea varieties, check current prices and order with home delivery and cash on delivery.",
       "isPartOf": {
         "@id": "https://panchagarhtea.com/#website"
       },
@@ -953,6 +952,10 @@ height:54px
 <script src="/assets/delivery-announcement-v4.js"></script>
 <link rel="stylesheet" href="/assets/growth-v1.css">
 <script src="/assets/growth-v1.js"></script>
+<link rel="alternate" hreflang="en-BD" href="https://panchagarhtea.com/">
+<link rel="alternate" hreflang="bn-BD" href="https://panchagarhtea.com/bn/">
+<link rel="alternate" hreflang="x-default" href="https://panchagarhtea.com/">
+<meta name="pt-seo-release" content="v1">
 </head>
 
 <body>
@@ -969,7 +972,7 @@ height:54px
 <a href="#about">About</a>
 <a href="#tea">Our Tea</a>
 <a href="#garden">Tea Garden</a>
-<a href="/blog">Blog</a>
+<a href="/blog.html">Blog</a>
 <a href="#contact">Contact</a>
 
 </nav>
@@ -1283,7 +1286,7 @@ Where every leaf begins
 From the green tea gardens of Panchagarh to your teacup, our focus is freshness, quality and authenticity.
 </p>
 
-<a href="https://panchagarhtea.com/blog">
+<a href="/blog.html">
   <b>Discover Panchagarh Tea →</b>
 </a>
 
@@ -1832,7 +1835,7 @@ function renderLivePrice(name, price, productId = null, pricing = {}) {
       const url = "https://panchagarhtea.com/products/" + PRODUCT_CARD_IDS[name] + ".html";
       const entry = data["@graph"].find(item => item["@type"] === "Product" && item["@id"] === url + "#product");
       if (entry) {
-        if (valid && productId) {
+        if (valid && productId && (!product.available || (typeof pricing.stock === "number" && pricing.stock > 0))) {
           entry.offers = {
             "@type": "Offer", url, priceCurrency: "BDT", price: String(price),
             availability: "https://schema.org/" + (product.available ? "InStock" : "OutOfStock"),
@@ -3591,7 +3594,7 @@ Wholesale Tea
 </a>
 <br>
 
-<a href="/blog">
+<a href="/blog.html">
 Blog
 </a>
 <br>

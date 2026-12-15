@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Premium Green Tea — 500 gm | Panchagarh Tea Bangladesh</title>
-<meta name="description" content="Light, smooth and refreshing with a naturally clean finish. Explore premium green tea — 500 gm from Panchagarh Tea. Check current price, availability and delivery information.">
+<title>Buy Premium Green Tea 500g Online in Bangladesh | Panchagarh Tea</title>
+<meta name="description" content="Check the latest price and availability of Premium Green Tea 500g from Panchagarh Tea. Order tea online in Bangladesh and check home delivery charges at checkout.">
 <meta name="author" content="Panchagarh Tea">
 <meta name="application-name" content="Panchagarh Tea">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -15,7 +15,6 @@
 <link rel="canonical" href="https://panchagarhtea.com/products/premium-green-tea.html">
 
 <!-- Favicons -->
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
@@ -24,14 +23,14 @@
 <meta property="og:locale" content="en_BD">
 <meta property="og:site_name" content="Panchagarh Tea">
 <meta property="og:url" content="https://panchagarhtea.com/products/premium-green-tea.html">
-<meta property="og:title" content="Premium Green Tea — 500 gm | Panchagarh Tea Bangladesh">
-<meta property="og:description" content="Light, smooth and refreshing with a naturally clean finish. Explore premium green tea — 500 gm from Panchagarh Tea. Check current price, availability and delivery information.">
+<meta property="og:title" content="Buy Premium Green Tea 500g Online in Bangladesh | Panchagarh Tea">
+<meta property="og:description" content="Check the latest price and availability of Premium Green Tea 500g from Panchagarh Tea. Order tea online in Bangladesh and check home delivery charges at checkout.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=90">
 <meta property="og:image:alt" content="Premium Green Tea — 500 gm">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Premium Green Tea — 500 gm | Panchagarh Tea Bangladesh">
-<meta name="twitter:description" content="Light, smooth and refreshing with a naturally clean finish. Explore premium green tea — 500 gm from Panchagarh Tea. Check current price, availability and delivery information.">
+<meta name="twitter:title" content="Buy Premium Green Tea 500g Online in Bangladesh | Panchagarh Tea">
+<meta name="twitter:description" content="Check the latest price and availability of Premium Green Tea 500g from Panchagarh Tea. Order tea online in Bangladesh and check home delivery charges at checkout.">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=90">
 <meta name="twitter:image:alt" content="Premium Green Tea — 500 gm">
 
@@ -914,7 +913,7 @@ height:54px
 </style>
 
 
-<script type="application/ld+json">
+<script type="application/ld+json" id="pt-seo-graph">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -955,8 +954,8 @@ height:54px
       "@type": "WebPage",
       "@id": "https://panchagarhtea.com/products/premium-green-tea.html#webpage",
       "url": "https://panchagarhtea.com/products/premium-green-tea.html",
-      "name": "Premium Green Tea — 500 gm | Panchagarh Tea Bangladesh",
-      "description": "Light, smooth and refreshing with a naturally clean finish. Explore premium green tea — 500 gm from Panchagarh Tea. Check current price, availability and delivery information.",
+      "name": "Buy Premium Green Tea 500g Online in Bangladesh | Panchagarh Tea",
+      "description": "Check the latest price and availability of Premium Green Tea 500g from Panchagarh Tea. Order tea online in Bangladesh and check home delivery charges at checkout.",
       "isPartOf": {
         "@id": "https://panchagarhtea.com/#website"
       },
@@ -1015,6 +1014,10 @@ height:54px
 <script src="/assets/delivery-announcement-v4.js"></script>
 <link rel="stylesheet" href="/assets/growth-v1.css">
 <script src="/assets/growth-v1.js"></script>
+<link rel="alternate" hreflang="en-BD" href="https://panchagarhtea.com/products/premium-green-tea.html">
+<link rel="alternate" hreflang="bn-BD" href="https://panchagarhtea.com/bn/products/premium-green-tea.html">
+<link rel="alternate" hreflang="x-default" href="https://panchagarhtea.com/products/premium-green-tea.html">
+<meta name="pt-seo-release" content="v1">
 </head>
 
 <body>
@@ -1548,7 +1551,7 @@ function renderLivePrice(name, price, productId = null, pricing = {}) {
       const url = "https://panchagarhtea.com/products/" + PRODUCT_CARD_IDS[name] + ".html";
       const entry = data["@graph"].find(item => item["@type"] === "Product" && item["@id"] === url + "#product");
       if (entry) {
-        if (valid && productId) {
+        if (valid && productId && (!product.available || (typeof pricing.stock === "number" && pricing.stock > 0))) {
           entry.offers = {
             "@type": "Offer", url, priceCurrency: "BDT", price: String(price),
             availability: "https://schema.org/" + (product.available ? "InStock" : "OutOfStock"),
