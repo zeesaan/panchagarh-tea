@@ -915,8 +915,8 @@ html[lang="bn-BD"] .hero h1{font-size:clamp(34px,5vw,62px);line-height:1.4}
 html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html[lang="bn-BD"] .order{letter-spacing:0;text-transform:none}
 @media(max-width:600px){html[lang="bn-BD"] .hero h1{font-size:36px}html[lang="bn-BD"] .heading h2{font-size:32px}}
 </style>
-<link rel="stylesheet" href="/assets/delivery-announcement-v2.css">
-<script src="/assets/delivery-announcement-v4.js"></script>
+<link rel="stylesheet" href="/assets/delivery-announcement-v3.css">
+<script src="/assets/delivery-announcement-v5.js"></script>
 <link rel="stylesheet" href="/assets/growth-v1.css">
 <script src="/assets/growth-v1.js"></script>
 <meta name="description" content="হালকা ও মোলায়েম স্বাদের পঞ্চগড়ের প্রিমিয়াম গ্রিন টি। ৫০০ গ্রাম গ্রিন টির দাম, পণ্যের বিস্তারিত তথ্য ও বর্তমান স্টক দেখুন।">
@@ -930,6 +930,8 @@ html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html
 <meta name="pt-seo-release" content="v1">
 </head>
 <body>
+<div id="site-announcement" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+<div id="site-announcement-admin" hidden></div>
 <header class="header" role="banner">
 <a class="logo" href="/bn/#home">
 <img alt="পঞ্চগড় টি — বাংলাদেশের খাঁটি চা" decoding="async" src="/panchagarh-tea-green-logo.png"/>
@@ -946,7 +948,7 @@ html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html
 </a>
 <a class="language-switch" href="https://panchagarhtea.com/products/premium-green-tea.html" lang="en-BD" hreflang="en-BD">English</a>
 </header>
-<div id="site-announcement" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
 <main id="main-content">
 <section class="product-shell" id="tea">
 <nav aria-label="পেজের অবস্থান" class="product-breadcrumb"><a href="/bn/">হোম</a><span aria-hidden="true">/</span><a href="/bn/#tea">আমাদের চা</a><span aria-hidden="true">/</span><span aria-current="page">প্রিমিয়াম গ্রিন টি — ৫০০ গ্রাম</span></nav>
@@ -1179,6 +1181,7 @@ html[lang="bn-BD"] .nav,html[lang="bn-BD"] .eyebrow,html[lang="bn-BD"] .btn,html
 </div>
 <div class="order-form-group"><label for="orderCoupon">কুপন কোড (ঐচ্ছিক)</label><input class="order-input" id="orderCoupon" maxlength="24" autocomplete="off"><button type="button" id="applyCoupon" class="order-input" style="margin-top:6px;cursor:pointer">কুপন প্রয়োগ করুন</button><small id="couponStatus" role="status" aria-live="polite"></small></div>
 <div class="order-total" style="display:block">
+<div class="order-delivery-offer" data-dhaka-offer hidden></div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700">
 <span>পণ্যের মোট মূল্য</span>
 <strong id="orderSubtotal" style="font-size:16px">৳০</strong>
@@ -3035,5 +3038,8 @@ document.addEventListener("visibilitychange", () => {
 </span>
 </div>
 </footer>
+<script>
+(function(){ const el=document.getElementById('orderDeliveryCharge'); if(!el)return; const update=()=>el.classList.toggle('pt-free',/^(Free|ফ্রি)\s*\(/.test(el.textContent.trim())); new MutationObserver(update).observe(el,{childList:true,characterData:true,subtree:true}); update(); })();
+</script>
 </body>
 </html>

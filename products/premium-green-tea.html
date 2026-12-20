@@ -915,8 +915,8 @@ height:54px
 
 <script type="application/ld+json" id="pt-seo-graph">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://panchagarhtea.com/#organization", "name": "Panchagarh Tea", "url": "https://panchagarhtea.com/", "logo": {"@type": "ImageObject", "url": "https://panchagarhtea.com/panchagarh-tea-green-logo.png"}, "sameAs": ["https://www.facebook.com/panchagarhteas"], "contactPoint": {"@type": "ContactPoint", "telephone": "+8801601006767", "contactType": "customer service", "areaServed": "BD", "availableLanguage": ["English", "Bengali"]}}, {"@type": "WebSite", "@id": "https://panchagarhtea.com/#website", "url": "https://panchagarhtea.com/", "name": "Panchagarh Tea", "publisher": {"@id": "https://panchagarhtea.com/#organization"}, "inLanguage": "en-BD"}, {"@type": "WebPage", "@id": "https://panchagarhtea.com/products/premium-green-tea.html#webpage", "url": "https://panchagarhtea.com/products/premium-green-tea.html", "name": "Green Tea 500g Price in Bangladesh | Panchagarh Tea", "description": "Explore Panchagarh premium green tea 500g with a light, smooth taste. Check the latest price, product details and stock availability.", "isPartOf": {"@id": "https://panchagarhtea.com/#website"}, "mainEntity": {"@id": "https://panchagarhtea.com/products/premium-green-tea.html#product"}, "breadcrumb": {"@id": "https://panchagarhtea.com/products/premium-green-tea.html#breadcrumb"}, "inLanguage": "en-BD"}, {"@type": "BreadcrumbList", "@id": "https://panchagarhtea.com/products/premium-green-tea.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://panchagarhtea.com/"}, {"@type": "ListItem", "position": 2, "name": "Premium Green Tea — 500 gm", "item": "https://panchagarhtea.com/products/premium-green-tea.html"}]}, {"@type": "Product", "@id": "https://panchagarhtea.com/products/premium-green-tea.html#product", "name": "Premium Green Tea — 500 gm", "description": "Light, smooth and refreshing with a naturally clean finish.", "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=90", "category": "Tea", "brand": {"@type": "Brand", "name": "Panchagarh Tea"}, "url": "https://panchagarhtea.com/products/premium-green-tea.html", "weight": {"@type": "QuantitativeValue", "value": 500, "unitCode": "GRM"}, "mainEntityOfPage": {"@id": "https://panchagarhtea.com/products/premium-green-tea.html#webpage"}}]}</script>
 
-<link rel="stylesheet" href="/assets/delivery-announcement-v2.css">
-<script src="/assets/delivery-announcement-v4.js"></script>
+<link rel="stylesheet" href="/assets/delivery-announcement-v3.css">
+<script src="/assets/delivery-announcement-v5.js"></script>
 <link rel="stylesheet" href="/assets/growth-v1.css">
 <script src="/assets/growth-v1.js"></script>
 <link rel="alternate" hreflang="en-BD" href="https://panchagarhtea.com/products/premium-green-tea.html">
@@ -926,6 +926,8 @@ height:54px
 </head>
 
 <body>
+<div id="site-announcement" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+<div id="site-announcement-admin" hidden></div>
 
 <header class="header" role="banner">
 
@@ -948,7 +950,7 @@ Order Now
 </a>
 
 </header>
-<div id="site-announcement" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
 
 <main id="main-content">
 
@@ -1332,6 +1334,7 @@ Nagad
 
 <div class="order-form-group"><label for="orderCoupon">Coupon code (optional)</label><input class="order-input" id="orderCoupon" maxlength="24" autocomplete="off"><button type="button" id="applyCoupon" class="order-input" style="margin-top:6px;cursor:pointer">Apply coupon</button><small id="couponStatus" role="status" aria-live="polite"></small></div>
 <div class="order-total" style="display:block">
+<div class="order-delivery-offer" data-dhaka-offer hidden></div>
 
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700">
 <span>Product Total</span>
@@ -3240,5 +3243,8 @@ Made with ♥ in Bangladesh
 
 </footer>
 
+<script>
+(function(){ const el=document.getElementById('orderDeliveryCharge'); if(!el)return; const update=()=>el.classList.toggle('pt-free',/^(Free|ফ্রি)\s*\(/.test(el.textContent.trim())); new MutationObserver(update).observe(el,{childList:true,characterData:true,subtree:true}); update(); })();
+</script>
 </body>
 </html>
