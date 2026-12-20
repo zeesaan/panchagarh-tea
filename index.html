@@ -862,6 +862,8 @@ height:54px
 <link rel="alternate" hreflang="bn-BD" href="https://panchagarhtea.com/bn/">
 <link rel="alternate" hreflang="x-default" href="https://panchagarhtea.com/">
 <meta name="pt-seo-release" content="v1">
+<link rel="stylesheet" href="/assets/storefront-media-v1.css">
+<script src="/assets/storefront-media-v1.js"></script>
 </head>
 
 <body>
@@ -898,23 +900,16 @@ Order Now
 
 <div class="hero-content">
 
-<div class="eyebrow">✦ From Panchagarh, Bangladesh</div>
+<div class="eyebrow" data-hero-field="eyebrow">From Panchagarh, Bangladesh</div>
 
-<h1>
-Authentic Tea<br>
-<span>from Panchagarh</span>
-</h1>
+<h1><span data-hero-field="title" style="color:white">Authentic Tea from Panchagarh</span><br><span data-hero-field="accent">Rich Taste. Refreshing Aroma.</span></h1>
 
-<p>
-Discover the authentic taste of tea from the northern gardens of Bangladesh — carefully selected, naturally grown and packed with care.
-</p>
+<p data-hero-field="description">Discover the authentic taste of northern Bangladesh in every cup. Enjoy our Premium Black Tea, packed with care.</p>
 
 <div class="hero-offer"><div id="hero-live-price" hidden></div><div data-dhaka-offer hidden></div></div>
 <div class="buttons">
 
-<a class="btn gold" href="#tea" onclick="openOrder(event,'Premium Black Tea')">
-Order Now
-</a>
+<a class="btn gold" href="#tea" onclick="openOrder(event,'Premium Black Tea')" data-hero-field="cta">Order Now</a>
 
 <a class="btn outline" href="#about">
 Our Story
@@ -922,8 +917,11 @@ Our Story
 
 </div>
 
+<div class="hero-trust">✓ Cash on delivery · ✓ Nationwide delivery</div>
 </div>
 
+
+<img id="hero-product-photo" alt="Premium Black Tea packaging" hidden decoding="async">
 </section>
 
 <div class="features">
@@ -1779,6 +1777,7 @@ function refreshProductPrices() {
       for (const name of Object.keys(PRODUCTS)) {
         const matches = data.products.filter(item => item && item.name === name);
         const item = matches.length === 1 ? matches[0] : null;
+        window.PanchagarhMedia?.product(name, PRODUCT_CARD_IDS[name], item);
         const price = item && typeof item.effectivePrice === "number" ? item.effectivePrice : NaN;
         const id = item && typeof item._id === "string" && /^[a-f0-9]{24}$/i.test(item._id) ? item._id : null;
         if (Number.isFinite(price) && price > 0 && id) {

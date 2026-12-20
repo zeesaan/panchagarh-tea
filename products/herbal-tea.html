@@ -923,6 +923,8 @@ height:54px
 <link rel="alternate" hreflang="bn-BD" href="https://panchagarhtea.com/bn/products/herbal-tea.html">
 <link rel="alternate" hreflang="x-default" href="https://panchagarhtea.com/products/herbal-tea.html">
 <meta name="pt-seo-release" content="v1">
+<link rel="stylesheet" href="/assets/storefront-media-v1.css">
+<script src="/assets/storefront-media-v1.js"></script>
 </head>
 
 <body>
@@ -1492,6 +1494,7 @@ function refreshProductPrices() {
       for (const name of Object.keys(PRODUCTS)) {
         const matches = data.products.filter(item => item && item.name === name);
         const item = matches.length === 1 ? matches[0] : null;
+        window.PanchagarhMedia?.product(name, PRODUCT_CARD_IDS[name], item);
         const price = item && typeof item.effectivePrice === "number" ? item.effectivePrice : NaN;
         const id = item && typeof item._id === "string" && /^[a-f0-9]{24}$/i.test(item._id) ? item._id : null;
         if (Number.isFinite(price) && price > 0 && id) {

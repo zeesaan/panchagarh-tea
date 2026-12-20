@@ -1,0 +1,11 @@
+/* Media enhancement only; existing palette and checkout are retained. */
+.pt-uploaded-photo {object-fit:contain!important;object-position:center!important;background:#f8f6ed!important;}
+.hero#home {position:relative;isolation:isolate;min-height:640px;background:linear-gradient(90deg,rgba(7,25,13,.88),rgba(7,25,13,.52),rgba(7,25,13,.22)),var(--pt-hero-background,url('/panchagarh-tea-garden-kanchenjunga.webp')) center/cover;}
+.hero#home .hero-content{position:relative;z-index:1;max-width:680px;padding:48px 0;margin-right:7%;}
+.hero#home h1{font-size:clamp(38px,5vw,67px);line-height:1.13;}
+html[lang^="bn"] .hero#home h1{font-family:"Noto Sans Bengali",system-ui,sans-serif;line-height:1.25;}
+.hero#home .hero-trust{display:flex;gap:10px 20px;flex-wrap:wrap;color:#f2e8c6;font-size:13px;margin-top:20px;}
+#hero-product-photo{display:block;position:relative;width:min(32vw,390px);max-height:420px;object-fit:contain;margin:0 6% 0 auto;border-radius:14px;background:#fbfaf3;box-shadow:0 18px 50px #07190d66;}
+#hero-product-photo[hidden]{display:none!important;}
+.hero#home.has-product-photo .hero-content{max-width:54%;margin-right:2%;}
+@media(max-width:700px){.hero#home{min-height:0;flex-direction:column;align-items:stretch;padding:24px 0;background-image:linear-gradient(90deg,rgba(7,25,13,.86),rgba(7,25,13,.62)),var(--pt-hero-background,url('/panchagarh-tea-garden-kanchenjunga.webp'));}.hero#home .hero-content,.hero#home.has-product-photo .hero-content{max-width:none;margin:0 7%;padding:24px 0;}.hero#home h1{font-size:clamp(32px,9vw,46px);}.hero#home .buttons{flex-wrap:wrap;margin-top:20px;}#hero-product-photo{width: min(65%,260px);max-height:240px;margin:0 auto 15px;order:-1;}.hero#home .hero-trust{font-size:12px;}}
