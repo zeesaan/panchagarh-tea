@@ -1,5 +1,5 @@
 /* Media enhancement only; existing palette and checkout are retained. */
-.pt-uploaded-photo {object-fit:contain!important;object-position:center!important;background:#f8f6ed!important;}
+.pt-uploaded-photo, img[src="/assets/premium-black-tea.webp"] {object-fit:contain!important;object-position:center!important;background:#f8f6ed!important;}
 .hero#home {position:relative;isolation:isolate;min-height:640px;background:linear-gradient(90deg,rgba(7,25,13,.88),rgba(7,25,13,.52),rgba(7,25,13,.22)),var(--pt-hero-background,url('/panchagarh-tea-garden-kanchenjunga.webp')) center/cover;}
 .hero#home .hero-content{position:relative;z-index:1;max-width:680px;padding:48px 0;margin-right:7%;}
 .hero#home h1{font-size:clamp(38px,5vw,67px);line-height:1.13;}
