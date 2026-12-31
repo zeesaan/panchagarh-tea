@@ -1,0 +1,22 @@
+/* Scoped customer review styles; no changes to existing layout rules. */
+.pt-reviews{margin:40px 0 0;padding:clamp(20px,4vw,36px);border:1px solid #e7e0ce;border-radius:18px;background:#fffdf8;color:#24432e;scroll-margin-top:110px;min-width:0}
+.pt-reviews-home{width:calc(100% - 48px);max-width:1180px;margin:28px auto 44px;box-sizing:border-box}
+.pt-reviews-header h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);line-height:1.25;color:#24432e}
+.pt-reviews-header p,.pt-reviews-footer p,.pt-reviews-status,.pt-reviews-no-comment{margin:0;color:#536456;font-size:15px;line-height:1.65}
+.pt-reviews-status:not(:empty){padding:18px 0}
+.pt-reviews-summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0;font-weight:700}
+.pt-reviews-stars{color:#90631b;font-size:20px;letter-spacing:2px;white-space:nowrap;line-height:1.2}
+.pt-reviews-score{font-weight:700;font-size:15px;color:#24432e}
+.pt-reviews-count{font-size:14px;color:#536456}
+.pt-reviews-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.pt-reviews-group{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start;min-width:0}
+.pt-reviews-product{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0 0}
+.pt-reviews-product a,.pt-reviews-footer a{color:#20542e;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.pt-reviews-card{padding:17px;border:1px solid #e7e0ce;background:white;border-radius:12px;min-width:0}
+.pt-reviews-rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pt-reviews-comment{margin:12px 0;color:#33463a;line-height:1.65;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.pt-reviews-verified{font-size:12px;font-weight:700;color:#20542e}
+.pt-reviews-footer{border-top:1px solid #e7e0ce;margin-top:20px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pt-reviews-footer a:focus-visible,.pt-reviews-product a:focus-visible{outline:2px solid #20542e;outline-offset:4px}
+.pt-reviews [hidden]{display:none!important}
+@media(max-width:600px){.pt-reviews{margin-top:26px;padding:18px;border-radius:12px}.pt-reviews-home{width:calc(100% - 32px);margin:22px auto 28px}.pt-reviews-footer{align-items:flex-start;flex-direction:column}.pt-reviews-stars{font-size:18px}}
