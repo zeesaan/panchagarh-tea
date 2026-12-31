@@ -916,17 +916,18 @@ height:54px
 <script type="application/ld+json" id="pt-seo-graph">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://panchagarhtea.com/#organization", "name": "Panchagarh Tea", "url": "https://panchagarhtea.com/", "logo": {"@type": "ImageObject", "url": "https://panchagarhtea.com/panchagarh-tea-green-logo.png"}, "sameAs": ["https://www.facebook.com/panchagarhteas"], "contactPoint": {"@type": "ContactPoint", "telephone": "+8801601006767", "contactType": "customer service", "areaServed": "BD", "availableLanguage": ["English", "Bengali"]}}, {"@type": "WebSite", "@id": "https://panchagarhtea.com/#website", "url": "https://panchagarhtea.com/", "name": "Panchagarh Tea", "publisher": {"@id": "https://panchagarhtea.com/#organization"}, "inLanguage": "en-BD"}, {"@type": "WebPage", "@id": "https://panchagarhtea.com/products/orthodox-tea.html#webpage", "url": "https://panchagarhtea.com/products/orthodox-tea.html", "name": "Orthodox Whole Leaf Tea 500g | Panchagarh Tea", "description": "Discover traditional Panchagarh orthodox whole-leaf tea in 500g packs. Explore its distinctive taste, current price and stock availability.", "isPartOf": {"@id": "https://panchagarhtea.com/#website"}, "mainEntity": {"@id": "https://panchagarhtea.com/products/orthodox-tea.html#product"}, "breadcrumb": {"@id": "https://panchagarhtea.com/products/orthodox-tea.html#breadcrumb"}, "inLanguage": "en-BD"}, {"@type": "BreadcrumbList", "@id": "https://panchagarhtea.com/products/orthodox-tea.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://panchagarhtea.com/"}, {"@type": "ListItem", "position": 2, "name": "Orthodox Tea — 500 gm", "item": "https://panchagarhtea.com/products/orthodox-tea.html"}]}, {"@type": "Product", "@id": "https://panchagarhtea.com/products/orthodox-tea.html#product", "name": "Orthodox Tea — 500 gm", "description": "Traditional whole-leaf tea for tea lovers.", "image": "https://panchagarhtea.com/assets/tea-product.webp", "category": "Tea", "brand": {"@type": "Brand", "name": "Panchagarh Tea"}, "url": "https://panchagarhtea.com/products/orthodox-tea.html", "weight": {"@type": "QuantitativeValue", "value": 500, "unitCode": "GRM"}, "mainEntityOfPage": {"@id": "https://panchagarhtea.com/products/orthodox-tea.html#webpage"}}]}</script>
 
 <link rel="stylesheet" href="/assets/delivery-announcement-v3.css">
-<script src="/assets/delivery-announcement-v5.js"></script>
+<script src="/assets/delivery-announcement-v6.js"></script>
 <link rel="stylesheet" href="/assets/growth-v1.css">
-<script src="/assets/growth-v1.js"></script>
+<script src="/assets/growth-v2.js"></script>
+<script src="/assets/catalog-v1.js"></script>
 <link rel="alternate" hreflang="en-BD" href="https://panchagarhtea.com/products/orthodox-tea.html">
 <link rel="alternate" hreflang="bn-BD" href="https://panchagarhtea.com/bn/products/orthodox-tea.html">
 <link rel="alternate" hreflang="x-default" href="https://panchagarhtea.com/products/orthodox-tea.html">
 <meta name="pt-seo-release" content="v1">
 <link rel="stylesheet" href="/assets/storefront-media-v2.css">
-<script src="/assets/storefront-media-v2.js"></script>
+<script src="/assets/storefront-media-v3.js"></script>
 <link rel="stylesheet" href="/assets/mobile-purchase-v1.css">
-<script defer src="/assets/mobile-purchase-v1.js"></script>
+<script defer src="/assets/mobile-purchase-v2.js"></script>
 <link rel="stylesheet" href="/assets/tea-marketing-v1.css">
 </head>
 
@@ -969,11 +970,10 @@ Order Now
 <p class="pt-product-origin"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Panchagarh • Flatland Tea Heritage</p>
 <p class="pt-product-tagline">Experience the Art of Traditional Tea.</p>
 <p class="product-lead">Discover the distinctive character of traditional whole-leaf tea, with an elegant aroma and refined flavour made for tea lovers. Take your time and savour every sip, or share a special cup with your guests.</p>
-<div class="product-facts"><span class="pack-label"><i class="fa-solid fa-box" aria-hidden="true"></i> 500 gm pack</span><span class="availability unavailable">Currently out of stock</span></div>
+<div class="product-facts"><span class="pack-label"><i class="fa-solid fa-box" aria-hidden="true"></i> 500 gm pack</span><span class="availability">Check stock</span></div>
 <div class="product-pricing"><small>Price per pack</small><div class="price" aria-live="polite">Loading price...</div></div>
-<div class="product-action"><button aria-label="Orthodox Tea is out of stock" class="product-order-btn out-of-stock-btn" onclick="showOutOfStock(event,'Orthodox Tea')" type="button">
-
-Out of Stock <span aria-hidden="true">×</span>
+<div class="product-action"><button aria-label="Check price and stock" class="product-order-btn" onclick="openOrder(event,'Orthodox Tea')" type="button">
+Check price and stock <span aria-hidden="true">→</span>
 </button></div>
 <div class="product-contact"><a href="tel:+8801601006767"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call us</a><a href="https://wa.me/8801601006767" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></div>
 <div class="product-service"><div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><div><b>Nationwide delivery</b><span data-delivery-rates>Delivery charge confirmed at checkout</span></div></div><div><i class="fa-solid fa-wallet" aria-hidden="true"></i><div><b>Payment options</b><span>Cash on Delivery, bKash &amp; Nagad</span></div></div></div>
@@ -1014,7 +1014,7 @@ class="stock-modal"
 id="stockModal"
 role="dialog"
 aria-modal="true"
-aria-labelledby="stockTitle">
+aria-labelledby="stockTitle" data-nosnippet>
 
 <div class="stock-modal-box">
 
@@ -1023,17 +1023,13 @@ aria-labelledby="stockTitle">
 </div>
 
 <h3 id="stockTitle">
-Currently Out of Stock
+Check availability
 </h3>
 
 <p>
 <span class="stock-modal-product" id="stockProductName">
 This product
-</span>
-is temporarily unavailable.
-
-We're preparing our next stock and will make it available again as soon as possible.
-</p>
+</span> — contact us to check current stock.</p>
 
 <p>
 Thank you for your patience and for choosing Panchagarh Tea.
@@ -1179,20 +1175,20 @@ Select a tea
 </option>
 
 <!-- Live price from the public product API -->
-<option value="Premium Black Tea" data-price="">
+<option value="Premium Black Tea" data-price="" disabled>
 Premium Black Tea — 500 gm — Loading price...
 </option>
 
 <option value="Premium Green Tea" data-price="" disabled>
-Premium Green Tea — 500 gm — Loading price... — Out of Stock
+Premium Green Tea — 500 gm — Loading price...
 </option>
 
 <option value="Orthodox Tea" data-price="" disabled>
-Orthodox Tea — 500 gm — Loading price... — Out of Stock
+Orthodox Tea — 500 gm — Loading price...
 </option>
 
 <option value="Herbal Tea" data-price="" disabled>
-Herbal Tea — 500 gm — Loading price... — Out of Stock
+Herbal Tea — 500 gm — Loading price...
 </option>
 
 </select>
@@ -1389,6 +1385,7 @@ id="submitOrderButton">
 Submit Order
 
 </button>
+<p style="font-size:13px;text-align:center;margin:12px 0"><a style="text-decoration:underline" href="https://wa.me/8801601006767" target="_blank" rel="noopener noreferrer">Trouble ordering? Contact us on WhatsApp</a></p>
 
 </form>
 
@@ -1409,27 +1406,31 @@ const PRODUCTS = {
 
 "Premium Black Tea": {
 price:null,
-available:true
+available:false,
+stock:null
 },
 
 "Premium Green Tea": {
 price:null,
-available:false
+available:false,
+stock:null
 },
 
 "Orthodox Tea": {
 price:null,
-available:false
+available:false,
+stock:null
 },
 
 "Herbal Tea": {
 price:null,
-available:false
+available:false,
+stock:null
 }
 
 };
 
-// MongoDB is the source of truth for selling prices. Existing stock rules stay unchanged.
+// The public catalogue is the source of truth for current price and stock.
 const PRODUCT_CARD_IDS = {
   "Premium Black Tea": "premium-black-tea",
   "Premium Green Tea": "premium-green-tea",
@@ -1444,7 +1445,10 @@ function renderLivePrice(name, price, productId = null, pricing = {}) {
   product.id = productId;
   product.regularPrice = pricing.regularPrice ?? price;
   product.offerActive = pricing.offerActive === true;
-  const valid = Number.isFinite(price) && price > 0;
+  const valid = Number.isFinite(price) && price > 0 && Boolean(productId);
+  product.stock = valid && Number.isSafeInteger(pricing.stock) && pricing.stock >= 0 ? pricing.stock : null;
+  product.available = valid && product.stock !== null && product.stock > 0 && pricing.available !== false;
+  window.PanchagarhCatalog.renderAvailability(name, product, PRODUCT_CARD_IDS[name]);
   try { window.PanchagarhGrowth?.price(name, product.available, valid, pricing); } catch (e) { console.warn("Optional product display unavailable"); }
   const display = valid ? "৳" + price.toLocaleString("en-BD") : "Price unavailable";
   const card = document.getElementById(PRODUCT_CARD_IDS[name]);
@@ -1470,17 +1474,18 @@ function renderLivePrice(name, price, productId = null, pricing = {}) {
   const option = Array.from(document.getElementById("orderProduct").options)
     .find(item => item.value === name);
   if (option) {
+    option.disabled = !product.available;
     option.setAttribute("data-price", valid ? String(price) : "");
-    option.textContent = name + " — 500 gm — " + display + (product.available ? "" : " — Out of Stock");
+    option.textContent = name + " — 500 gm — " + display + (product.available ? "" : product.stock === null ? " — Stock not verified" : " — Out of Stock");
   }
-  const schema = document.querySelector('script[type="application/ld+json"]');
+  const schema = document.getElementById('pt-seo-graph');
   if (schema) {
     try {
       const data = JSON.parse(schema.textContent);
       const url = "https://panchagarhtea.com/products/" + PRODUCT_CARD_IDS[name] + ".html";
       const entry = data["@graph"].find(item => item["@type"] === "Product" && item["@id"] === url + "#product");
       if (entry) {
-        if (valid && productId && (!product.available || (typeof pricing.stock === "number" && pricing.stock > 0))) {
+        if (valid && product.stock !== null) {
           entry.offers = {
             "@type": "Offer", url, priceCurrency: "BDT", price: String(price),
             availability: "https://schema.org/" + (product.available ? "InStock" : "OutOfStock"),
@@ -1513,7 +1518,7 @@ function refreshProductPrices() {
       for (const name of Object.keys(PRODUCTS)) {
         const matches = data.products.filter(item => item && item.name === name);
         const item = matches.length === 1 ? matches[0] : null;
-        window.PanchagarhMedia?.product(name, PRODUCT_CARD_IDS[name], item);
+        try { window.PanchagarhMedia?.product(name, PRODUCT_CARD_IDS[name], item); } catch (error) { console.warn("Product photo unavailable", error); }
         const price = item && typeof item.effectivePrice === "number" ? item.effectivePrice : NaN;
         const id = item && typeof item._id === "string" && /^[a-f0-9]{24}$/i.test(item._id) ? item._id : null;
         if (Number.isFinite(price) && price > 0 && id) {
@@ -1523,7 +1528,12 @@ function refreshProductPrices() {
           renderLivePrice(name, null);
         }
       }
+      const select = document.getElementById("orderProduct");
+      if (!document.getElementById("orderModal").classList.contains("show") && !PRODUCTS[select.value]?.available) {
+        select.value = Object.keys(PRODUCTS).find(name => PRODUCTS[name].available) || "";
+      }
       updateOrderTotal();
+      window.PanchagarhDelivery.renderBadges?.();
       return true;
     } catch (err) {
       console.warn("Live product price refresh failed:", err);
@@ -1531,6 +1541,7 @@ function refreshProductPrices() {
         renderLivePrice(name, null);
       }
       updateOrderTotal();
+      window.PanchagarhDelivery.renderBadges?.();
       return false;
     } finally {
       clearTimeout(timeout);
@@ -1553,6 +1564,8 @@ document.getElementById("stockProductName");
 
 productElement.textContent =
 productName || "This product";
+
+window.PanchagarhCatalog.stockMessage(productName, PRODUCTS[productName]);
 
 modal.classList.add("show");
 
@@ -1588,10 +1601,18 @@ closeStockModal();
 }
 );
 
-function openOrder(e, productName = ""){
+async function openOrder(e, productName = ""){
 
 if(e){
 e.preventDefault();
+}
+
+const requested = productName || document.getElementById("orderProduct").value || "Premium Black Tea";
+if (!PRODUCTS[requested]?.available) {
+  await refreshProductPrices();
+  if (!productName) productName = Object.keys(PRODUCTS).find(name => PRODUCTS[name].available) || requested;
+  else productName = requested;
+  if (!PRODUCTS[productName]?.available) { showOutOfStock(null, productName); return; }
 }
 
 const modal =
@@ -1735,7 +1756,7 @@ productSelect.options[productSelect.selectedIndex];
 if(!selectedOption || !selectedOption.value){
 subtotalElement.textContent = "৳0";
 deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
-totalElement.textContent = "৳0";
+totalElement.textContent = "—";
 return;
 }
 
@@ -1744,7 +1765,7 @@ const productName = selectedOption.value;
 if(!PRODUCTS[productName] || !PRODUCTS[productName].available){
 subtotalElement.textContent = "৳0";
 deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
-totalElement.textContent = "৳0";
+totalElement.textContent = "—";
 return;
 }
 
@@ -2021,6 +2042,7 @@ return;
 
 }
 
+if (quantity > PRODUCTS[productName].stock) { showOrderError("Not enough stock for the selected quantity."); return; }
 const displayedPrice = PRODUCTS[productName].price;
 const couponCode=window.PanchagarhSales.code();
 const appliedCoupon=window.PanchagarhSales.appliedQuote(productName,quantity,city);
@@ -2047,6 +2069,10 @@ if (displayedDeliveryCharge !== verifiedDeliveryCharge) {
   return;
 }
 const current = PRODUCTS[productName];
+if (!current.available || quantity > current.stock) {
+  showOrderError("Not enough stock. Please review your quantity and try again.");
+  return;
+}
 if (!refreshed || !Number.isFinite(current.price) || current.price <= 0 || !current.id) {
   showOrderError("Unable to verify the current price. Please try again.");
   return;
@@ -2118,7 +2144,7 @@ await response.json();
 
 
 
-if(!response.ok){
+if(!response.ok || result.success !== true){
 
 throw new Error(
 result.message ||
@@ -3268,5 +3294,6 @@ Made with ♥ in Bangladesh
 <script>
 (function(){ const el=document.getElementById('orderDeliveryCharge'); if(!el)return; const update=()=>el.classList.toggle('pt-free',/^(Free|ফ্রি)\s*\(/.test(el.textContent.trim())); new MutationObserver(update).observe(el,{childList:true,characterData:true,subtree:true}); update(); })();
 </script>
+<noscript><p style="text-align:center;padding:16px">Enable JavaScript to order online, or <a href="https://wa.me/8801601006767">contact us on WhatsApp</a>.</p></noscript>
 </body>
 </html>
