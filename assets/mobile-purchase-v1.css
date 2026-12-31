@@ -36,3 +36,11 @@
  .pt-mobile-purchase-ready :is(.product-order-btn,.hero .btn){min-height:44px}
 }
 @media(max-width:350px){.pt-mobile-buy-price{font-size:15px}.pt-mobile-buy-button{font-size:13px;padding:8px 10px}.pt-mobile-buy{padding-left:10px;padding-right:10px}}
+
+/* Checkout error summary: directly above the submit button. */
+#orderForm .pt-order-error-footer{margin:14px 0 4px;padding:12px 14px;line-height:1.5;overflow-wrap:anywhere}
+#orderForm .pt-order-error-title{display:block;font-size:inherit;font-weight:700}
+#orderForm .pt-order-error-list{list-style:disc;margin:6px 0 0;padding-inline-start:20px}
+#orderForm .pt-order-error-list li{margin:2px 0}
+#orderForm .order-input.pt-order-invalid{border-color:#bb3434;background:#fff8f8}
+#orderForm .order-input.pt-order-invalid:focus{outline:2px solid #bb3434;outline-offset:1px}

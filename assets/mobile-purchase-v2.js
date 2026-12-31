@@ -66,24 +66,88 @@
     // Coupon remains accessible; no change to its API or validity checks.
     const coupon=group('orderCoupon');if(coupon){const disclosure=el('details','pt-coupon-details');disclosure.append(el('summary','',t('Have a coupon?','কুপন আছে?')));coupon.before(disclosure);disclosure.append(coupon);$('orderCoupon').addEventListener('input',()=>{disclosure.open=true;});}
     const done=el('button','pt-continue-shopping',t('Continue shopping','কেনাকাটা চালিয়ে যান'));done.type='button';done.onclick=()=>closeOrder();success.append(done);
-    error.setAttribute('role','alert');success.setAttribute('role','status');title.tabIndex=-1;
+    // Keep all checkout errors next to the submit action, on desktop and mobile.
+    // Move the original node so existing API/checkout error handlers still work.
+    submit.before(error);
+    error.classList.add('pt-order-error-footer');
+    error.setAttribute('role','alert');error.setAttribute('aria-atomic','true');success.setAttribute('role','status');title.tabIndex=-1;
+    const fields=[
+      [ $('orderName'),t('Full name','পূর্ণ নাম') ],
+      [ $('orderPhone'),t('Phone number','ফোন নম্বর') ],
+      [ product,t('Product','পণ্য') ],
+      [ qty,t('Quantity (1–20 packs)','পরিমাণ (১–২০ প্যাক)') ],
+      [ $('orderAddress'),t('Delivery address','ডেলিভারি ঠিকানা') ],
+      [ city,t('City / district','জেলা / শহর') ],
+      [ $('orderPayment'),t('Payment method','পেমেন্ট পদ্ধতি') ]
+    ];
+    let showingRequired=false;
+    function missingFields(){
+      return fields.filter(([field])=>!field.value.trim() ||
+        (field===qty&&(!Number.isInteger(Number(qty.value))||Number(qty.value)<1||Number(qty.value)>20)) ||
+        (field===product&&(!getOption(product.value)||getOption(product.value).disabled)));
+    }
+    function markFields(missing){
+      const invalid=new Set(missing.map(([field])=>field));
+      for(const [field] of fields){
+        if(invalid.has(field)){
+          field.setAttribute('aria-invalid','true');
+          field.classList.add('pt-order-invalid');
+        }else if(field.classList.contains('pt-order-invalid')){
+          field.removeAttribute('aria-invalid');field.classList.remove('pt-order-invalid');
+        }
+      }
+    }
+    function renderRequired(missing){
+      markFields(missing);
+      if(!missing.length){showingRequired=false;error.classList.remove('show');error.replaceChildren();return;}
+      showingRequired=true;
+      const heading=el('strong','pt-order-error-title',t('Please complete the following information:','অনুগ্রহ করে নিচের তথ্যগুলো পূরণ করুন:'));
+      const list=el('ul','pt-order-error-list');
+      for(const [,label] of missing)list.append(el('li','',label));
+      error.replaceChildren(heading,list);error.classList.add('show');
+    }
+    function clearRequired(){
+      showingRequired=false;markFields([]);
+    }
+    // Update the summary as customers correct fields, without moving their focus.
+    function updateRequired(){if(showingRequired)renderRequired(missingFields());}
+    form.addEventListener('input',updateRequired);form.addEventListener('change',updateRequired);
+    form.addEventListener('reset',()=>{if(showingRequired){error.classList.remove('show');error.replaceChildren();}clearRequired();});
     const focusable='button:not([disabled]),a[href],input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,iframe,[tabindex="0"]';
     let wasOpen=false, previousFocus=null, sawSuccess=false, sawError=false;
-    form.addEventListener('submit',()=>{sawError=false;},{capture:true});
+    form.addEventListener('submit',event=>{
+      if(submit.disabled)return;
+      sawError=false;
+      const missing=missingFields();
+      if(!missing.length){clearRequired();return;}
+      // Report all missing fields before the existing CAPTCHA/API validation.
+      event.preventDefault();event.stopImmediatePropagation();
+      success.classList.remove('show');
+      $('mobileOrderToast')?.classList.remove('show');
+      const invoice=$('downloadInvoiceButton');if(invoice)invoice.style.display='none';
+      renderRequired(missing);
+    },{capture:true});
+    function revealError(){
+      // Scroll only the modal, just enough to keep the error and submit button visible.
+      const viewport=box.getBoundingClientRect(), message=error.getBoundingClientRect(), button=submit.getBoundingClientRect();
+      if(message.top<viewport.top+box.clientTop+8 || button.bottom>viewport.top+box.clientTop+box.clientHeight-12){
+        box.scrollTop+=button.bottom-(viewport.top+box.clientTop+box.clientHeight)+12;
+      }
+    }
     function visible(node){return !!node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden';}
     function syncModal(){
       renderBar();const open=modal.classList.contains('show');
-      if(open&&!wasOpen){previousFocus=document.activeElement;box.scrollTop=0;title.focus({preventScroll:true});}
+      if(open&&!wasOpen){clearRequired();previousFocus=document.activeElement;box.scrollTop=0;title.focus({preventScroll:true});}
       if(!open&&wasOpen&&previousFocus?.isConnected&&visible(previousFocus))previousFocus.focus({preventScroll:true});
       wasOpen=open;
       const ok=success.classList.contains('show'), bad=error.classList.contains('show');
       modal.classList.toggle('pt-checkout-complete',ok);
       if(open&&ok&&!sawSuccess){box.scrollTop=0;done.focus({preventScroll:true});}
-      if(open&&bad&&!sawError){box.scrollTop=0;}
+      if(open&&bad&&!sawError){revealError();}
       sawSuccess=ok;sawError=bad;
     }
     modal.addEventListener('keydown',e=>{if(e.key!=='Tab'||!modal.classList.contains('show'))return;const items=Array.from(box.querySelectorAll(focusable)).filter(visible);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===title)){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
-    const state=new MutationObserver(syncModal);for(const node of [modal,stock,success,error])state.observe(node,{attributes:true,attributeFilter:['class']});
+    const state=new MutationObserver(syncModal);for(const node of [modal,stock,success,error])state.observe(node,{attributes:true,attributeFilter:['class'],childList:node===error,characterData:node===error,subtree:node===error});
     const values=new MutationObserver(()=>{renderBar();renderSummary();});for(const node of [product,total,subtotal,delivery])values.observe(node,{subtree:true,childList:true,characterData:true,attributes:node===product,attributeFilter:node===product?['disabled','data-price']:undefined});
     new MutationObserver(updateQty).observe(submit,{attributes:true,attributeFilter:['disabled']});
     form.addEventListener('input',renderSummary);form.addEventListener('change',renderSummary);form.addEventListener('reset',()=>setTimeout(renderSummary,0));
