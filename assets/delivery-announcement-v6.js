@@ -19,23 +19,21 @@
       a.en.trim() && a.bn.trim() && a.en.length <= 300 && a.bn.length <= 300
       ? { enabled: true, en: a.en.trim(), bn: a.bn.trim() } : { enabled: false };
     const f=data.freeDelivery;
-    const freeDeliveryKgEnabled=typeof data.freeDeliveryKgEnabled==='boolean'?data.freeDeliveryKgEnabled:false;
     const freeDelivery=f && typeof f.enabled==='boolean' && Number.isFinite(f.minimum) && f.minimum>0 && ['all','dhaka','outside'].includes(f.zone)?f:{enabled:false};
-    return { deliveryCharges: { dhakaCity: rates.dhakaCity, outsideDhakaCity: rates.outsideDhakaCity }, announcement,freeDelivery,freeDeliveryKgEnabled };
+    return { deliveryCharges: { dhakaCity: rates.dhakaCity, outsideDhakaCity: rates.outsideDhakaCity }, announcement,freeDelivery };
   }
 
-  function charge(city,subtotal=0,quantity=1) {
+  function charge(city,subtotal=0) {
     if (!city) return 0;
     if (!settings) return null;
     const f=settings.freeDelivery;
-    if(settings.freeDeliveryKgEnabled && Number.isInteger(quantity) && quantity>=2)return 0;
     if(f.enabled&&subtotal>=f.minimum&&(f.zone==='all'||(f.zone==='dhaka')===(city==='Dhaka')))return 0;
     return city === 'Dhaka' ? settings.deliveryCharges.dhakaCity : settings.deliveryCharges.outsideDhakaCity;
   }
 
-  function label(city,subtotal=0,quantity=1) {
+  function label(city,subtotal=0) {
     if (!city) return bn ? 'জেলা নির্বাচন করুন' : 'Select city';
-    const amount = charge(city,subtotal,quantity);
+    const amount = charge(city,subtotal);
     if (amount === null) return bn ? 'চার্জ যাচাই করা যায়নি' : 'Charge unavailable';
     if (amount === 0) return bn ? 'ফ্রি (৳০)' : 'Free (৳0)';
     return '৳' + amount.toLocaleString(bn ? 'bn-BD' : 'en-BD');
@@ -85,7 +83,7 @@
     return '';
   }
   function renderOfferVisibility() {
-    const offer = settings?.freeDeliveryKgEnabled ? (bn ? '১ কেজি চা (২ × ৫০০ গ্রাম) কিনলে সারা বাংলাদেশে ফ্রি ডেলিভারি!' : 'Buy 1 KG Tea (2 × 500g) for FREE delivery anywhere in Bangladesh!') : dhakaOffer();
+    const offer = dhakaOffer();
     document.querySelectorAll('[data-dhaka-offer]').forEach(el => {
       el.textContent = offer; el.hidden = !offer;
     });
@@ -97,7 +95,7 @@
     }
     const banner = document.getElementById('site-announcement');
     const admin = document.getElementById('site-announcement-admin');
-    const message = settings?.freeDeliveryKgEnabled ? (bn ? '১ কেজি চা কিনলেই সারা বাংলাদেশে ফ্রি ডেলিভারি!' : 'Buy 1 KG Tea and Get FREE Delivery Anywhere in Bangladesh!') : (settings?.announcement?.enabled ? (bn ? settings.announcement.bn : settings.announcement.en) : '');
+    const message = settings?.announcement?.enabled ? (bn ? settings.announcement.bn : settings.announcement.en) : '';
     if (banner) {
       banner.textContent = offer || message;
       banner.hidden = !(offer || message);
@@ -131,7 +129,7 @@
       ? (bn ? 'ঢাকা সিটি: ' + label('Dhaka') + ' · ঢাকা সিটির বাইরে: ' + label('Dhaka Outside City') : 'Dhaka City: ' + label('Dhaka') + ' · Outside Dhaka City: ' + label('Dhaka Outside City'))
       : (bn ? 'অর্ডারের সময় ডেলিভারি চার্জ যাচাই করুন' : 'Delivery charge confirmed at checkout');
     const f=settings?.freeDelivery;
-    const extra=settings?.freeDeliveryKgEnabled ? (bn?' · ১ কেজি (২ × ৫০০ গ্রাম) কিনলে সারা বাংলাদেশে ফ্রি ডেলিভারি':' · FREE delivery nationwide on 1 KG (2 × 500g) orders') : (f?.enabled ? (bn?" · নির্ধারিত অঞ্চলে ৳"+f.minimum.toLocaleString("bn-BD")+" থেকে ফ্রি ডেলিভারি":" · Free delivery from BDT "+f.minimum.toLocaleString("en-BD")+" in eligible zones") : "");
+    const extra=f?.enabled ? (bn?" · নির্ধারিত অঞ্চলে ৳"+f.minimum.toLocaleString("bn-BD")+" থেকে ফ্রি ডেলিভারি":" · Free delivery from BDT "+f.minimum.toLocaleString("en-BD")+" in eligible zones") : "";
     document.querySelectorAll('[data-delivery-rates]').forEach(el => {
       if (el.textContent !== rateText+extra) el.textContent = rateText+extra;
     });
