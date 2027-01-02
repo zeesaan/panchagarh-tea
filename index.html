@@ -1977,7 +1977,7 @@ closeStockModal();
 );
 
 function getDeliveryCharge(city,subtotal=0){
-  return window.PanchagarhDelivery.charge(city,subtotal,Number(document.getElementById("orderQuantity")?.value)||1);
+  return window.PanchagarhDelivery.charge(city,subtotal);
 }
 
 function updateOrderTotal(){
@@ -2006,7 +2006,7 @@ productSelect.options[productSelect.selectedIndex];
 
 if(!selectedOption || !selectedOption.value){
 subtotalElement.textContent = "৳0";
-deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value,0,Number(quantityInput.value)||1);
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
 totalElement.textContent = "—";
 return;
 }
@@ -2015,7 +2015,7 @@ const productName = selectedOption.value;
 
 if(!PRODUCTS[productName] || !PRODUCTS[productName].available){
 subtotalElement.textContent = "৳0";
-deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value,0,Number(quantityInput.value)||1);
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
 totalElement.textContent = "—";
 return;
 }
@@ -2023,7 +2023,7 @@ return;
 const price = PRODUCTS[productName].price;
 if (!Number.isFinite(price) || price <= 0) {
   subtotalElement.textContent = "Price unavailable";
-  deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value,0,Number(quantityInput.value)||1);
+  deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value);
   totalElement.textContent = "—";
   return;
 }
@@ -2033,14 +2033,12 @@ const coupon = window.PanchagarhSales.appliedQuote(productName,quantity,citySele
 const discount = coupon?.price===price ? coupon.couponDiscount : 0;
 const subtotal = Math.round((gross-discount)*100)/100;
 const deliveryCharge = getDeliveryCharge(citySelect.value,subtotal);
-const kgOffer = document.querySelector("[data-dhaka-offer]");
-if (kgOffer) { const qualifies = quantity >= 2; kgOffer.textContent = qualifies ? (document.documentElement.lang === "bn" ? "অভিনন্দন! ১ কেজি চা অর্ডারে সারা বাংলাদেশে ডেলিভারি ফ্রি।" : "Great! Your 1 KG tea order qualifies for FREE delivery anywhere in Bangladesh.") : (document.documentElement.lang === "bn" ? "১ কেজি (২ × ৫০০ গ্রাম) কিনলে সারা বাংলাদেশে ফ্রি ডেলিভারি।" : "Buy 1 KG (2 × 500g) to get FREE delivery anywhere in Bangladesh."); kgOffer.hidden = false; }
 const total = deliveryCharge === null ? null : Math.round((subtotal + deliveryCharge) * 100) / 100;
 document.getElementById('couponRow').style.display=discount?'flex':'none';
 document.getElementById('couponDiscount').textContent='−৳'+discount.toLocaleString(document.documentElement.lang==='bn'?'bn-BD':'en-BD');
 
 subtotalElement.textContent = "৳" + gross.toLocaleString("en-BD");
-deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value,subtotal,quantity);
+deliveryElement.textContent = window.PanchagarhDelivery.label(citySelect.value,subtotal);
 totalElement.textContent = total === null ? "—" : "৳" + total.toLocaleString("en-BD");
 
 }
